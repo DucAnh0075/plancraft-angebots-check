@@ -214,7 +214,8 @@ export function InputCard(p: Props) {
               type="button"
               onClick={p.onAnalyze}
               disabled={p.preparing || p.busy}
-              aria-describedby={error ? errId : undefined}
+              id="analyze-button"
+              aria-describedby={error ? "analysis-error" : undefined}
               className={`${btnPrimary} w-full sm:w-auto`}
             >
               {t.upload.analyze}

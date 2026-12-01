@@ -176,6 +176,10 @@ dialog::backdrop {
     --color-info: #0b6aa0;
     color-scheme: light;
   }
+  /* Denser type on paper: keeps the demo report within a few A4 pages */
+  html {
+    font-size: 12px;
+  }
   html,
   body {
     background: #fff !important;
@@ -188,6 +192,11 @@ dialog::backdrop {
   }
   .finding-body[hidden] {
     display: block !important;
+  }
+  /* ok / n.a. items: one compact line (title + status) on paper */
+  .finding-body.print-compact,
+  .finding-body.print-compact[hidden] {
+    display: none !important;
   }
   .print-avoid-break {
     break-inside: avoid;

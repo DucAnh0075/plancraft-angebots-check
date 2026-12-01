@@ -43,12 +43,12 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
   const toolLabel = producer?.label ?? null;
 
   return (
-    <div className="bg-bg lg:flex">
+    <div className="bg-bg lg:flex print:block">
       <ReportSidebar t={t} report={report} name={name} />
 
       <main className="min-w-0 flex-1 px-5 pb-16 pt-6 sm:px-8 lg:px-12 lg:pt-8 print:px-0">
-        <div className="mx-auto max-w-[56rem]">
-          <div className="mb-8 flex flex-wrap items-center justify-end gap-3 print:hidden">
+        <div className="mx-auto max-w-[56rem] print:max-w-none">
+          <div className="mb-8 print:mb-3 flex flex-wrap items-center justify-end gap-3 print:hidden">
             <Badge>{t.nav.prototypeBadge}</Badge>
             <LanguageSwitch t={t} locale={locale} onLocaleChange={onLocaleChange} />
             <a
@@ -76,8 +76,8 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
             </p>
           </div>
 
-          <div className="mt-8">
-            <section className={`${cardClass} p-5 sm:p-8`} aria-labelledby="summary-title">
+          <div className="mt-8 print:mt-4">
+            <section className={`${cardClass} p-5 sm:p-8 print:p-3`} aria-labelledby="summary-title">
               <h2 id="summary-title" className="text-2xl">
                 {t.report.summaryTitle}
               </h2>
@@ -90,18 +90,18 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
                 />
               </div>
               {producer && (
-                <div className="mt-6 border-t border-border pt-5 text-sm">
+                <div className="mt-6 border-t border-border pt-5 text-sm print:mt-2 print:pt-2">
                   {toolLabel && (
                     <p className="font-medium">{fmt(t.report.producerLine, { tool: toolLabel })}</p>
                   )}
-                  <p className="mt-1 text-muted">{t.report.producerPitch[producer.tool]}</p>
+                  <p className="mt-1 text-muted print:hidden">{t.report.producerPitch[producer.tool]}</p>
                 </div>
               )}
             </section>
           </div>
 
           {top.length > 0 && (
-            <div className="mt-12">
+            <div className="mt-12 print:mt-6">
               <section aria-labelledby="top-title">
                 <h2 id="top-title" className="text-2xl sm:text-3xl">
                   {t.report.topIssuesTitle}
@@ -123,10 +123,10 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
             </div>
           )}
 
-          <div className="mt-14">
+          <div className="mt-14 print:mt-6">
             <h2 className="text-2xl sm:text-3xl">{t.report.categoriesTitle}</h2>
           </div>
-          <div className="mt-6 space-y-12">
+          <div className="mt-6 space-y-12 print:space-y-5">
             {CATEGORY_ORDER.map((id) => {
               const items = report.items.filter((i) => i.category === id);
               const score = report.score.categories.find((c) => c.id === id);
@@ -149,13 +149,14 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
                       </p>
                     )}
                   </div>
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 print:space-y-1">
                     {items.map((item) => (
                       <FindingCard
                         key={item.id}
                         t={t}
                         item={item}
                         idPrefix="item-"
+                        printHidden={report.score.topIssueIds.includes(item.id)}
                         defaultOpen={item.status === "weak" || item.status === "missing"}
                       />
                     ))}
@@ -166,12 +167,12 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
           </div>
 
           {report.rewrite && (
-            <div className="mt-14">
+            <div className="mt-14 print:mt-6">
               <RewriteCard t={t} rewrite={report.rewrite} />
             </div>
           )}
 
-          <div className="mt-14">
+          <div className="mt-14 print:mt-6">
             <ResultCta t={t} locale={locale} />
           </div>
 

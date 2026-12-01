@@ -118,9 +118,9 @@ describe("buildReport", () => {
     );
     const g = r.items.find((i) => i.id === "gross_price_consumer_de")!;
     expect(g).toMatchObject({ status: "na", suggestion: null, evidence: null, max: 0 });
-    expect(g.finding).toBe("Gilt nur, falls dein Kunde privat ist – aus dem Angebot nicht erkennbar.");
+    expect(g.finding).toBe("Gilt, falls dein Kunde privat ist: aus dem Angebot nicht erkennbar.");
     const en = buildReport(analysis([], { customerType: "unknown" }), { ...opts, locale: "en" });
-    expect(en.items.find((i) => i.id === "withdrawal_info")?.finding).toMatch(/private individual/);
+    expect(en.items.find((i) => i.id === "withdrawal_info")?.finding).toMatch(/private person/);
     // items for both customer types stay applicable
     expect(r.items.find((i) => i.id === "scope_description")?.status).toBe("missing");
   });

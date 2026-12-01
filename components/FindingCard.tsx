@@ -67,20 +67,24 @@ interface Props {
   idPrefix: string;
   defaultOpen: boolean;
   rank?: number;
+  /** Print only: skip the card (top issues are already printed once above). */
+  printHidden?: boolean;
 }
 
-export function FindingCard({ t, item, idPrefix, defaultOpen, rank }: Props) {
+export function FindingCard({ t, item, idPrefix, defaultOpen, rank, printHidden }: Props) {
   const [open, setOpen] = useState(defaultOpen);
   const uid = useId();
   const bodyId = `${uid}-body`;
   const showFix = item.status === "weak" || item.status === "missing";
+  // Print: ok / n.a. items shrink to one line (title + status).
+  const compactPrint = !showFix;
 
   return (
     <article
       id={`${idPrefix}${item.id}`}
-      className={`print-avoid-break rounded-card border bg-surface ${
+      className={`print-avoid-break rounded-card border bg-surface print:rounded-lg ${
         rank ? "border-error/30" : "border-transparent"
-      }`}
+      } ${printHidden ? "print:hidden" : ""}`}
     >
       <h4 className="text-base">
         <button
@@ -88,7 +92,7 @@ export function FindingCard({ t, item, idPrefix, defaultOpen, rank }: Props) {
           aria-expanded={open}
           aria-controls={bodyId}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full min-h-14 cursor-pointer items-center gap-3 rounded-card px-4 py-3.5 text-left transition-colors duration-200 hover:bg-white/[0.03] sm:px-6"
+          className="flex w-full min-h-14 cursor-pointer items-center gap-3 rounded-card px-4 py-3.5 text-left transition-colors duration-200 hover:bg-white/[0.03] sm:px-6 print:min-h-0 print:px-3 print:py-1"
         >
           {rank && (
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-error/15 font-heading text-sm font-semibold text-error">
@@ -105,11 +109,15 @@ export function FindingCard({ t, item, idPrefix, defaultOpen, rank }: Props) {
           />
         </button>
       </h4>
-      <div id={bodyId} hidden={!open} className="finding-body space-y-5 px-4 pb-6 pt-1 sm:px-6">
+      <div
+        id={bodyId}
+        hidden={!open}
+        className={`finding-body space-y-5 px-4 pb-6 pt-1 sm:px-6 print:space-y-1.5 print:px-3 print:pb-2 ${compactPrint ? "print-compact" : ""}`}
+      >
         <span className="inline-flex rounded-pill border border-border px-2.5 py-0.5 text-xs text-muted sm:hidden">
           {t.report.basis[item.basis]}
         </span>
-        <div>
+        <div className={rank ? "" : "print:hidden"}>
           <p className="eyebrow mb-2 !text-[11px]">{t.report.evidenceLabel}</p>
           {item.evidence ? (
             <blockquote className="border-l-2 border-white/30 pl-4 text-fg italic">
@@ -120,18 +128,18 @@ export function FindingCard({ t, item, idPrefix, defaultOpen, rank }: Props) {
           )}
         </div>
         <p className="text-fg">{item.finding}</p>
-        <div>
+        <div className={rank ? "" : "print:hidden"}>
           <p className="eyebrow mb-1.5 !text-[11px]">{t.report.whyLabel}</p>
           <p className="text-muted">{item.whyItMatters}</p>
         </div>
         {showFix && item.suggestion && (
-          <div>
+          <div data-print-block="suggestion">
             <p className="eyebrow mb-1.5 !text-[11px]">{t.report.suggestionLabel}</p>
             <p className="text-fg">{item.suggestion}</p>
           </div>
         )}
         {showFix && (
-          <div className="rounded-control border border-brand/25 bg-brand/[0.06] p-4">
+          <div className="rounded-control border border-brand/25 bg-brand/[0.06] p-4 print:p-2">
             <div className="flex items-start justify-between gap-3">
               <p className="eyebrow !text-[11px] !text-brand">{t.report.fixExampleLabel}</p>
               <CopyButton text={item.fixExample} t={t} />
