@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent worktrees and local research notes
+    ".claude/**",
+    "research/**",
+    "test-results/**",
+    "playwright-report/**",
   ]),
 ]);
 
