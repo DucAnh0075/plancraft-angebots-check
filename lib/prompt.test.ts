@@ -93,6 +93,31 @@ describe("buildPrompts", () => {
     expect(systemPrompt).toContain("appliesTo: both");
   });
 
+  it("states explicit customerType detection rules", () => {
+    expect(systemPrompt).toMatch(/Never infer "private" from the job site alone/);
+    expect(systemPrompt).toContain("Privathaushalt");
+    expect(systemPrompt).toContain("GmbH");
+    expect(systemPrompt).toMatch(/a recipient VAT ID/);
+    expect(systemPrompt).toMatch(/reverse-charge note/);
+    expect(systemPrompt).toMatch(/These are the only business signals/);
+    expect(systemPrompt).not.toMatch(/WEG or landlord as addressee\.?$/m);
+    expect(systemPrompt).toMatch(/Hausverwaltung without a legal form or a WEG as addressee is NOT a business signal/);
+    expect(systemPrompt).toMatch(/Precedence: a business signal outweighs a personal salutation/);
+    for (const w of ["Familie", "Eheleute", "Miss", "Dr", "Dear"]) {
+      expect(systemPrompt).toContain(w);
+    }
+    expect(systemPrompt).toContain("Gilt, falls dein Kunde privat ist");
+    expect(systemPrompt).not.toContain("daher nicht bewertet");
+    expect(systemPrompt).toMatch(
+      /customerType is "unknown", assess every item whose appliesTo is "private" as "na"/,
+    );
+  });
+
+  it("uses a calendar date in the validity example", () => {
+    expect(systemPrompt).toContain("gültig bis 31.01.2027");
+    expect(systemPrompt).not.toContain("30 Tage ab Angebotsdatum");
+  });
+
   it("differs by input kind", () => {
     const text = buildPrompts({
       market: "DE",
