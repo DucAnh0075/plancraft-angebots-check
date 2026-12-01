@@ -37,7 +37,9 @@ export const API_KEY_HEADER = "x-provider-key";
  */
 export const KEY_PATTERNS: Record<"claude" | "gemini", RegExp> = {
   claude: /^sk-ant-[A-Za-z0-9_-]{20,}$/,
-  gemini: /^AIza[A-Za-z0-9_-]{30,}$/,
+  // Classic keys start with "AIza"; newer Google auth keys use other
+  // formats (unverified), so only reject obvious mistakes.
+  gemini: /^(?!sk-ant-)[A-Za-z0-9._-]{30,}$/,
 };
 
 /** sessionStorage keys used by the browser (per tab, cleared on close). */
