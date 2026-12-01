@@ -119,7 +119,7 @@ const de: Dictionary = {
   meta: {
     title: "Angebots-Check für Handwerker: Gewinnt dein Angebot den Auftrag?",
     description:
-      "Lade dein Angebot hoch und sieh in 60 Sekunden, was fehlt, was unklar ist und was dich Aufträge kostet.",
+      "Lade dein Angebot hoch und sieh in etwa einer Minute, was fehlt, was unklar ist und was dich Aufträge kosten kann. Kostenlos, ohne Anmeldung.",
   },
   nav: {
     prototypeBadge: "Konzept-Prototyp",
@@ -127,11 +127,11 @@ const de: Dictionary = {
     switchLanguage: "English",
   },
   hero: {
-    eyebrow: "KI-gestützter Angebots-Check für Handwerker",
-    title: "Kostet dein Angebot dich den Auftrag – ohne dass du es merkst?",
+    eyebrow: "KI-Angebots-Check für Handwerker",
+    title: "Gewinnt dein Angebot den Auftrag – oder kostet es dich ihn?",
     subtitle:
-      "Lade dein letztes Angebot hoch. Die KI prüft es auf Pflichtangaben, unklare Positionen und riskante Zahlungsbedingungen und zeigt dir für jeden Punkt die bessere Formulierung.",
-    trustLine: "60 Sekunden. Kostenlos. Keine Anmeldung.",
+      "Lade dein Angebot hoch oder füge den Text ein. Die KI prüft, was fehlt, was unklar ist und wo du dich nicht absicherst. Für jede Schwäche bekommst du eine Formulierung zum Übernehmen.",
+    trustLine: "Kostenlos. Keine Anmeldung. Ergebnis in etwa 60 Sekunden.",
   },
   upload: {
     tabFile: "Datei hochladen",
@@ -139,23 +139,24 @@ const de: Dictionary = {
     dropTitle: "Angebot hierher ziehen",
     dropHint: "PDF, JPG oder PNG, max. 4 MB",
     chooseFile: "Datei auswählen",
-    pasteLabel: "Angebotstext",
+    pasteLabel: "Text deines Angebots",
     pastePlaceholder:
-      "Kopiere den Text deines Angebots hierher – Positionen, Preise, Zahlungsbedingungen …",
-    pasteHint: "Tipp: Lass Kundenname und Adresse einfach weg.",
+      "Kopiere den Text deines Angebots hierher: Positionen, Preise, Zahlungsbedingungen …",
+    pasteHint: "Am privatesten: Lass Name und Adresse deines Kunden einfach weg.",
     pasteCounter: "{count} / {max} Zeichen",
     or: "oder",
-    tryExample: "Beispiel-Angebot testen",
-    tryExampleHint: "Ohne Upload, ohne API-Key",
+    tryExample: "Beispiel-Angebot ansehen",
+    tryExampleHint: "Ohne Upload und ohne API-Key",
     privacyNote:
-      "Wir speichern weder deine Datei noch deinen API-Key. Für die Analyse wird das Angebot an den gewählten KI-Anbieter gesendet.",
+      "Wir speichern weder deine Datei noch deinen API-Key. Zur Analyse geht das Angebot an den KI-Anbieter, den du wählst.",
     redactionHint:
-      "Tipp: Schwärze Name und Adresse deines Kunden vor dem Upload – für die Prüfung brauchen wir sie nicht.",
+      "Tipp: Schwärze Name und Adresse deines Kunden vor dem Upload. Für die Prüfung brauchst du sie nicht.",
     privacyDetailsLink: "Was passiert mit meinen Daten?",
     privacyDetails: [
-      "Die Datei wird nur im Arbeitsspeicher verarbeitet und nach der Antwort verworfen.",
-      "Der KI-Anbieter erhält das Dokument über seine API. Es gelten dessen API-Bedingungen.",
-      "Personenbezogene Kundendaten werden im Report durch [Kunde] ersetzt.",
+      "Wir speichern deine Datei nicht und schreiben sie nicht in Logs.",
+      "Das Angebot wird über die API an den gewählten KI-Anbieter gesendet. Es gelten dessen API-Bedingungen.",
+      "Persönliche Kundendaten ersetzt die Analyse im Report durch [Kunde].",
+      "Am privatesten: Text einfügen und den Kundennamen weglassen.",
     ],
     marketLabel: "Rechtsraum",
     markets: { DE: "Deutschland", UK: "Vereinigtes Königreich" },
@@ -163,12 +164,12 @@ const de: Dictionary = {
     providers: { claude: "Claude (Anthropic)", gemini: "Gemini (Google)" },
     analyze: "Angebot prüfen",
     replaceFile: "Andere Datei",
-    imageCompressed: "Bild wurde für den Upload verkleinert.",
+    imageCompressed: "Das Bild wurde für den Upload verkleinert.",
   },
   keyDialog: {
-    title: "Eigenen API-Key eintragen",
+    title: "Deinen API-Key eintragen",
     intro:
-      "Dieser Prototyp nutzt deinen eigenen KI-Zugang. Trage einen API-Key von Anthropic oder Google ein.",
+      "Dieser Prototyp läuft mit deinem eigenen KI-Zugang. Trage einen API-Key von Anthropic (Claude) oder Google (Gemini) ein.",
     keyLabel: "API-Key",
     keyPlaceholder: { claude: "sk-ant-…", gemini: "AIza…" },
     getKeyLink: {
@@ -180,8 +181,9 @@ const de: Dictionary = {
       gemini: "https://aistudio.google.com/apikey",
     },
     storageNote:
-      "Der Key bleibt nur in diesem Browser-Tab und wird nicht gespeichert.",
-    costNote: "Eine Analyse kostet je nach Modell wenige Cent.",
+      "Der Key bleibt nur in diesem Browser-Tab. Wir speichern ihn nicht und schreiben ihn nicht in Logs.",
+    costNote:
+      "Die Kosten trägt dein KI-Konto. Eine Analyse kostet meist nur wenige Cent, je nach Anbieter und Modell.",
     save: "Speichern und prüfen",
     cancel: "Abbrechen",
     remove: "Key entfernen",
@@ -191,12 +193,12 @@ const de: Dictionary = {
   analyzing: {
     title: "Dein Angebot wird geprüft",
     steps: [
-      "Dokument lesen",
-      "Pflichtangaben prüfen",
-      "Positionen und Preise bewerten",
+      "Angebot lesen",
+      "Wichtige Angaben prüfen",
+      "Leistungen und Preise bewerten",
       "Verbesserungen formulieren",
     ],
-    slowHint: "Das dauert bei längeren Angeboten etwas länger.",
+    slowHint: "Längere Angebote brauchen etwas mehr Zeit.",
   },
   report: {
     title: "Dein Angebots-Check",
@@ -205,15 +207,15 @@ const de: Dictionary = {
     grade: {
       good: {
         headline: "Starkes Angebot",
-        text: "Dein Angebot ist solide. Mit wenigen Änderungen wird es noch überzeugender.",
+        text: "Dein Angebot ist solide. Mit ein paar Änderungen überzeugt es noch mehr.",
       },
       fair: {
-        headline: "Ausbaufähig",
+        headline: "Da geht noch mehr",
         text: "Einige Punkte kosten dich Vertrauen oder Geld. Die wichtigsten stehen ganz oben.",
       },
       poor: {
-        headline: "Hier gehen Aufträge verloren",
-        text: "Wichtige Angaben fehlen. Kunden vergleichen – und entscheiden sich oft für das klarere Angebot.",
+        headline: "Hier riskierst du Aufträge",
+        text: "Wichtiges fehlt oder ist unklar. Kunden vergleichen und nehmen oft das Angebot, das sie besser verstehen.",
       },
     },
     summaryTitle: "Zusammenfassung",
@@ -225,33 +227,33 @@ const de: Dictionary = {
       unknown: "nicht erkennbar",
     },
     topIssuesTitle: "Deine drei teuersten Schwächen",
-    topIssuesIntro: "Diese Punkte kosten dich am meisten Punkte – und im Zweifel den Auftrag.",
+    topIssuesIntro: "Hier verlierst du die meisten Punkte. Fang damit an.",
     categoriesTitle: "Alle Prüfpunkte",
     categories: {
       completeness: {
         name: "Vollständigkeit",
-        description: "Sind alle Angaben drin, die ein Angebot braucht?",
+        description: "Stehen alle wichtigen Angaben im Angebot?",
       },
       clarity: {
         name: "Klarheit der Leistung",
-        description: "Versteht der Kunde, was er bekommt?",
+        description: "Weiß der Kunde genau, was er bekommt?",
       },
       pricing: {
         name: "Preis und Zahlung",
-        description: "Sind Preise und Zahlungsbedingungen klar und sicher?",
+        description: "Sind Preise und Zahlungsbedingungen klar und fair abgesichert?",
       },
       protection: {
         name: "Absicherung",
-        description: "Schützt dich das Angebot vor Streit und Mehrkosten?",
+        description: "Schützt dich das Angebot vor Streit und unbezahlten Mehrkosten?",
       },
       impression: {
         name: "Wirkung beim Kunden",
         description: "Wirkt das Angebot professionell und macht es die Zusage leicht?",
       },
     },
-    status: { ok: "Erfüllt", weak: "Schwach", missing: "Fehlt", na: "Nicht relevant" },
+    status: { ok: "Passt", weak: "Schwach", missing: "Fehlt", na: "Nicht relevant" },
     basis: {
-      "LAW-QUOTE": "Gesetzliche Pflicht",
+      "LAW-QUOTE": "Gesetzlich vorgegeben",
       "LAW-RELATED": "Rechtlich relevant",
       "BEST-PRACTICE": "Bewährte Praxis",
     },
@@ -270,90 +272,350 @@ const de: Dictionary = {
     after: "Nachher",
     producerLine: "Erstellt mit: {tool}",
     producerPitch: {
-      word: "Du schreibst Angebote in Word? In plancraft baust du sie aus Vorlagen und Preislisten – mit allen Pflichtangaben automatisch.",
+      word: "Dein Angebot kommt aus Word. In plancraft baust du Angebote mit eigenen Vorlagen und Nummernkreisen, ohne jedes Mal neu zu formatieren.",
       excel:
-        "Du kalkulierst in Excel? In plancraft rechnest du Positionen, Zuschläge und Lohnanteile direkt im Angebot.",
+        "Dein Angebot kommt aus Excel. In plancraft stellst du Angebote per Drag-and-drop zusammen und kalkulierst mit der Tiefenkalkulation direkt im Angebot.",
       libreoffice:
-        "Du schreibst Angebote im Textprogramm? In plancraft entstehen sie aus Vorlagen – mit allen Pflichtangaben automatisch.",
+        "Dein Angebot kommt aus einem Textprogramm. In plancraft baust du Angebote mit eigenen Vorlagen und Nummernkreisen.",
       pages:
-        "Du schreibst Angebote in Pages? plancraft läuft auch auf Mac und iPad – mit Vorlagen und allen Pflichtangaben.",
+        "Dein Angebot kommt aus Pages. plancraft läuft auch auf deinem Mac und iOS-Gerät, mit eigenen Vorlagen für deine Angebote.",
       "google-docs":
-        "Du schreibst Angebote in Google Docs? In plancraft entstehen sie aus Vorlagen und Preislisten.",
+        "Dein Angebot kommt aus Google Docs. In plancraft nutzt du eigene Vorlagen und Nummernkreise und erstellst Angebote per Drag-and-drop.",
       "trade-software":
-        "Du nutzt schon eine Handwerkersoftware. Vergleich, wie schnell dein Angebot in plancraft fertig ist.",
+        "Du nutzt schon eine Handwerkersoftware. Teste in 7 Tagen, wie schnell dein Angebot in plancraft steht.",
       scanner:
-        "Dein Angebot ist ein Scan. In plancraft erstellst du es digital und verschickst es direkt.",
+        "Dein Angebot ist ein Scan oder Foto. In plancraft erstellst du es digital, mit Vorlagen und Stammdaten.",
       unknown:
-        "In plancraft erstellst du Angebote aus Vorlagen und Preislisten – mit allen Pflichtangaben automatisch.",
+        "In plancraft erstellst du Angebote mit eigenen Vorlagen und Stammdaten, per Drag-and-drop oder mit KI-Entwurf.",
     },
-    sourceDemo: "Beispiel-Ergebnis für ein fiktives Malerangebot",
+    sourceDemo: "Beispiel-Ergebnis für ein erfundenes Angebot",
     sourceAi: "Analysiert mit {model}",
     print: "Report drucken / als PDF",
     startOver: "Anderes Angebot prüfen",
     ctaTitle: "Dieses Angebot in plancraft neu aufbauen",
     ctaText:
-      "Übernimm die Verbesserungen direkt in ein professionelles Angebot – mit Vorlagen, Preislisten und allen Pflichtangaben.",
+      "Übernimm die Verbesserungen in ein sauberes Angebot. plancraft hilft dir mit Vorlagen, Stammdaten und einem KI-Entwurf.",
     ctaButton: "7 Tage kostenlos testen",
     ctaSubline: "Ohne Zahlungsinfo. Jederzeit kündbar.",
   },
   errors: {
-    NO_FILE: "Bitte wähle eine Datei aus oder füge den Angebotstext ein.",
+    NO_FILE: "Wähle eine Datei aus oder füge den Text deines Angebots ein.",
     TEXT_TOO_SHORT: "Der Text ist zu kurz für eine Prüfung. Füge das ganze Angebot ein.",
-    TEXT_TOO_LONG: "Der Text ist zu lang. Maximal 20.000 Zeichen.",
-    UNSUPPORTED_TYPE: "Bitte lade eine PDF-, JPG- oder PNG-Datei hoch.",
-    FILE_TOO_LARGE: "Die Datei ist zu groß. Maximal 4 MB.",
-    BAD_REQUEST: "Die Anfrage war unvollständig. Bitte versuche es erneut.",
-    NO_KEY: "Für eigene Uploads brauchst du einen API-Key.",
+    TEXT_TOO_LONG: "Der Text ist zu lang. Erlaubt sind maximal 20.000 Zeichen.",
+    UNSUPPORTED_TYPE: "Dieser Dateityp geht nicht. Lade eine PDF-, JPG- oder PNG-Datei hoch.",
+    FILE_TOO_LARGE: "Die Datei ist zu groß. Erlaubt sind maximal 4 MB.",
+    BAD_REQUEST: "Die Anfrage war unvollständig. Bitte versuche es noch einmal.",
+    NO_KEY: "Für eigene Angebote brauchst du in diesem Prototyp einen API-Key.",
     NOT_A_QUOTE: "Das sieht nicht nach einem Angebot aus.",
-    TOO_MANY_REQUESTS: "Zu viele Prüfungen in kurzer Zeit. Bitte warte eine Minute.",
-    INVALID_KEY: "Der API-Key wurde abgelehnt. Bitte prüfe ihn.",
-    NO_CREDIT: "Dein KI-Konto hat kein Guthaben mehr.",
-    RATE_LIMITED: "Der KI-Anbieter bremst gerade. Bitte versuche es gleich noch einmal.",
-    OVERLOADED: "Der KI-Anbieter ist gerade überlastet. Bitte versuche es gleich noch einmal.",
+    TOO_MANY_REQUESTS: "Zu viele Prüfungen in kurzer Zeit. Warte bitte eine Minute.",
+    INVALID_KEY: "Dein API-Key wurde abgelehnt. Prüfe ihn bitte.",
+    NO_CREDIT: "Auf deinem KI-Konto ist kein Guthaben mehr.",
+    RATE_LIMITED: "Der KI-Anbieter bremst gerade. Versuche es gleich noch einmal.",
+    OVERLOADED: "Der KI-Anbieter ist gerade überlastet. Versuche es gleich noch einmal.",
     BLOCKED: "Der KI-Anbieter hat die Analyse abgelehnt.",
-    TIMEOUT: "Die Analyse hat zu lange gedauert. Bitte versuche es erneut.",
-    BAD_RESPONSE: "Die KI hat ein unvollständiges Ergebnis geliefert. Bitte versuche es erneut.",
-    UNKNOWN: "Etwas ist schiefgelaufen.",
-    generic: "Etwas ist schiefgelaufen.",
-    network: "Keine Verbindung. Bitte prüfe dein Internet.",
+    TIMEOUT: "Die Analyse hat zu lange gedauert. Versuche es bitte noch einmal.",
+    BAD_RESPONSE: "Die KI hat kein brauchbares Ergebnis geliefert. Versuche es bitte noch einmal.",
+    UNKNOWN: "Etwas ist schiefgelaufen. Versuche es bitte noch einmal.",
+    generic: "Etwas ist schiefgelaufen. Versuche es bitte noch einmal.",
+    network: "Keine Verbindung. Prüfe bitte dein Internet.",
     retry: "Erneut versuchen",
     useExample: "Beispiel ansehen",
   },
   faq: {
     title: "Häufige Fragen",
     items: [
-      { q: "Was prüft der Angebots-Check?", a: "…" },
-      { q: "Was passiert mit meiner Datei?", a: "…" },
-      { q: "Ist das eine Rechtsberatung?", a: "…" },
+      {
+        q: "Was prüft der Angebots-Check?",
+        a: "Die KI geht eine feste Checkliste mit fünf Bereichen durch: Vollständigkeit, Klarheit der Leistung, Preis und Zahlung, Absicherung und Wirkung beim Kunden. Dazu gehören zum Beispiel Gültigkeitsdauer, genaue Leistungsbeschreibung, Zahlungsbedingungen und Hinweise zu Mehrkosten. Zu jedem Punkt siehst du die passende Stelle aus deinem Angebot und eine Formulierung zum Übernehmen.",
+      },
+      {
+        q: "Wie entsteht der Score?",
+        a: "Jeder Prüfpunkt hat ein Gewicht, je nachdem, wie viel er dich im Ernstfall kosten kann. Erfüllt gibt die volle Punktzahl, schwach die halbe, fehlend null. Punkte, die für dein Angebot nicht passen, zählen nicht mit. Aus allen Punkten ergibt sich ein Wert von 0 bis 100.",
+      },
+      {
+        q: "Was passiert mit meinen Daten?",
+        a: "Wir speichern weder deine Datei noch deinen API-Key. Das Angebot wird über die API an den KI-Anbieter geschickt, den du gewählt hast. Dessen API-Bedingungen gelten, prüfe sie bitte. Bei manchen kostenlosen Kontingenten, etwa bei Gemini, dürfen Eingaben zur Verbesserung der Dienste genutzt werden. Persönliche Kundendaten ersetzt die Analyse im Report durch [Kunde]. Am privatesten ist es, den Text ohne Kundennamen einzufügen.",
+      },
+      {
+        q: "Warum brauche ich einen API-Key?",
+        a: "Das hier ist ein Konzept-Prototyp ohne eigenen KI-Zugang. Du nutzt deshalb deinen eigenen Key von Anthropic (Claude) oder Google (Gemini). Er bleibt nur in deinem Browser-Tab und wird bei jeder Prüfung mitgeschickt, aber nicht gespeichert. Eine fertige Version würde auf den Servern des Anbieters laufen, ohne dass du einen Key brauchst. Das Beispiel-Angebot geht auch ohne Key.",
+      },
+      {
+        q: "Ist das eine Rechtsberatung?",
+        a: "Nein. Der Check ist eine automatische Einschätzung und keine Rechts- oder Steuerberatung. Für Angebote gibt es in Deutschland nur wenige feste Vorgaben, vieles ist bewährte Praxis. Die KI kann sich irren, prüfe jeden Vorschlag, bevor du ihn übernimmst. Bei rechtlichen Fragen hilft dir deine Handwerkskammer oder ein Anwalt.",
+      },
+      {
+        q: "Welche Dateien kann ich prüfen lassen?",
+        a: "Du kannst PDF, JPG und PNG bis 4 MB hochladen, auch ein Foto oder einen Scan. Alternativ fügst du den Text deines Angebots direkt ein, das geht am schnellsten. Große Bilder verkleinert dein Browser vor dem Upload.",
+      },
+      {
+        q: "Funktioniert das für mein Gewerk?",
+        a: "Der Check ist für Handwerksangebote gemacht, vom Maler bis zum Elektriker. Die KI erkennt dein Gewerk selbst und prüft, was für dein Angebot und deinen Kundentyp passt. Sehr spezielle Angebote, etwa mit langen Leistungsverzeichnissen, kann sie nur grob bewerten.",
+      },
     ],
   },
   ctaBand: {
-    title: "Bessere Angebote. Mehr Aufträge.",
-    text: "Mit plancraft erstellst du Angebote schnell und vollständig. Teste es direkt für 7 Tage kostenlos.",
+    title: "Bessere Angebote. Schneller geschrieben.",
+    text: "Mit plancraft erstellst du Angebote und Rechnungen an einem Ort. Teste es direkt für 7 Tage kostenlos.",
     button: "plancraft kostenlos testen",
   },
   footer: {
     disclaimer:
       "Der Angebots-Check ist eine automatische Einschätzung und keine Rechts- oder Steuerberatung.",
     prototypeNote: "Konzept-Prototyp. Kein offizielles plancraft-Produkt.",
-    privacy: "Dateien und API-Keys werden nicht gespeichert.",
+    privacy: "Wir speichern weder Dateien noch API-Keys.",
   },
 };
 
 const en: Dictionary = {
-  ...de,
   meta: {
     title: "Quote Check for Tradespeople: Does Your Quote Win the Job?",
     description:
-      "Upload your quote and see in 60 seconds what is missing, what is unclear and what is costing you jobs.",
+      "Upload your quote and see in about a minute what is missing, what is unclear and what could cost you jobs. Free, no sign-up.",
   },
-  nav: { prototypeBadge: "Concept prototype", cta: "Try plancraft for free", switchLanguage: "Deutsch" },
+  nav: {
+    prototypeBadge: "Concept prototype",
+    cta: "Try plancraft for free",
+    switchLanguage: "Deutsch",
+  },
   hero: {
-    eyebrow: "AI-powered quote check for trade businesses",
-    title: "Is your quote costing you the job – without you realising?",
+    eyebrow: "AI quote check for tradespeople",
+    title: "Does your quote win the job, or lose it?",
     subtitle:
-      "Upload your latest quote. The AI checks it for missing details, vague line items and risky payment terms, and shows you a better wording for every point.",
-    trustLine: "60 seconds. Free. No sign-up.",
+      "Upload your quote or paste the text. The AI checks what is missing, what is unclear and where you are not protected. For every weakness you get wording you can paste straight in.",
+    trustLine: "Free. No sign-up. Result in about 60 seconds.",
+  },
+  upload: {
+    tabFile: "Upload file",
+    tabText: "Paste text",
+    dropTitle: "Drop your quote here",
+    dropHint: "PDF, JPG or PNG, max. 4 MB",
+    chooseFile: "Choose file",
+    pasteLabel: "Text of your quote",
+    pastePlaceholder:
+      "Paste the text of your quote here: line items, prices, payment terms …",
+    pasteHint: "Most private: leave out your customer's name and address.",
+    pasteCounter: "{count} / {max} characters",
+    or: "or",
+    tryExample: "See an example quote",
+    tryExampleHint: "No upload, no API key",
+    privacyNote:
+      "We do not store your file or your API key. To analyse it, the quote is sent to the AI provider you choose.",
+    redactionHint:
+      "Tip: black out your customer's name and address before uploading. The check does not need them.",
+    privacyDetailsLink: "What happens to my data?",
+    privacyDetails: [
+      "We do not store your file and do not write it to logs.",
+      "The quote is sent to the AI provider you choose through its API. Its API terms apply.",
+      "The analysis replaces customer personal data in the report with [Customer].",
+      "Most private: paste the text and leave out the customer's name.",
+    ],
+    marketLabel: "Legal market",
+    markets: { DE: "Germany", UK: "United Kingdom" },
+    providerLabel: "AI provider",
+    providers: { claude: "Claude (Anthropic)", gemini: "Gemini (Google)" },
+    analyze: "Check my quote",
+    replaceFile: "Other file",
+    imageCompressed: "The image was resized for upload.",
+  },
+  keyDialog: {
+    title: "Enter your API key",
+    intro:
+      "This prototype runs on your own AI access. Enter an API key from Anthropic (Claude) or Google (Gemini).",
+    keyLabel: "API key",
+    keyPlaceholder: { claude: "sk-ant-…", gemini: "AIza…" },
+    getKeyLink: {
+      claude: "Create a key at Anthropic",
+      gemini: "Create a key at Google AI Studio",
+    },
+    getKeyUrl: {
+      claude: "https://console.anthropic.com/settings/keys",
+      gemini: "https://aistudio.google.com/apikey",
+    },
+    storageNote:
+      "The key stays in this browser tab only. We do not store it and do not write it to logs.",
+    costNote:
+      "Your AI account pays for the usage. A check usually costs just a few pence, depending on provider and model.",
+    save: "Save and check",
+    cancel: "Cancel",
+    remove: "Remove key",
+    invalidFormat: "That does not look like a valid {provider} key.",
+    useExampleInstead: "See the example first instead",
+  },
+  analyzing: {
+    title: "Checking your quote",
+    steps: [
+      "Reading your quote",
+      "Checking the key details",
+      "Rating the work and prices",
+      "Writing improvements",
+    ],
+    slowHint: "Longer quotes take a little more time.",
+  },
+  report: {
+    title: "Your Quote Check",
+    scoreLabel: "Quote score",
+    outOf: "out of 100",
+    grade: {
+      good: {
+        headline: "Strong quote",
+        text: "Your quote is solid. A few changes will make it even more convincing.",
+      },
+      fair: {
+        headline: "Room to improve",
+        text: "Some points cost you trust or money. The most important ones are at the top.",
+      },
+      poor: {
+        headline: "You are risking jobs here",
+        text: "Important details are missing or unclear. Customers compare quotes and often pick the one they understand best.",
+      },
+    },
+    summaryTitle: "Summary",
+    tradeLabel: "Trade",
+    customerTypeLabel: "Customer",
+    customerTypes: {
+      private: "Homeowner",
+      business: "Business customer",
+      unknown: "not clear",
+    },
+    topIssuesTitle: "Your three costliest weaknesses",
+    topIssuesIntro: "These lose you the most points. Start here.",
+    categoriesTitle: "All checks",
+    categories: {
+      completeness: {
+        name: "Completeness",
+        description: "Are all the important details in the quote?",
+      },
+      clarity: {
+        name: "Clarity of the work",
+        description: "Does the customer know exactly what they get?",
+      },
+      pricing: {
+        name: "Price and payment",
+        description: "Are prices and payment terms clear and sensibly protected?",
+      },
+      protection: {
+        name: "Protection",
+        description: "Does the quote protect you from disputes and unpaid extras?",
+      },
+      impression: {
+        name: "Impression on the customer",
+        description: "Does the quote look professional and make it easy to say yes?",
+      },
+    },
+    status: { ok: "OK", weak: "Weak", missing: "Missing", na: "Not relevant" },
+    basis: {
+      "LAW-QUOTE": "Required by law",
+      "LAW-RELATED": "Legally relevant",
+      "BEST-PRACTICE": "Best practice",
+    },
+    evidenceLabel: "In your quote",
+    noEvidence: "Not found",
+    whyLabel: "Why it matters",
+    suggestionLabel: "How to improve it",
+    fixExampleLabel: "Wording to paste in",
+    copy: "Copy",
+    copied: "Copied",
+    showAll: "Show all {count} checks",
+    showLess: "Show less",
+    rewriteTitle: "Before / after",
+    rewriteIntro: "Your weakest passage, reworded:",
+    before: "Before",
+    after: "After",
+    producerLine: "Created with: {tool}",
+    producerPitch: {
+      word: "Your quote comes from Word. In plancraft you build quotes with your own templates and number ranges, without reformatting every time.",
+      excel:
+        "Your quote comes from Excel. In plancraft you put quotes together by drag and drop and calculate in detail right inside the quote.",
+      libreoffice:
+        "Your quote comes from a word processor. In plancraft you build quotes with your own templates and number ranges.",
+      pages:
+        "Your quote comes from Pages. plancraft also works on your Mac and iOS device, with your own templates for quotes.",
+      "google-docs":
+        "Your quote comes from Google Docs. In plancraft you use your own templates and number ranges and build quotes by drag and drop.",
+      "trade-software":
+        "You already use trade software. Try plancraft for 7 days and see how fast your quote is done.",
+      scanner:
+        "Your quote is a scan or photo. In plancraft you create it digitally, with templates and your saved materials and services.",
+      unknown:
+        "In plancraft you create quotes with your own templates and saved materials and services, by drag and drop or with an AI draft.",
+    },
+    sourceDemo: "Example result for a made-up quote",
+    sourceAi: "Analysed with {model}",
+    print: "Print report / save as PDF",
+    startOver: "Check another quote",
+    ctaTitle: "Rebuild this quote in plancraft",
+    ctaText:
+      "Put the improvements into a clean quote. plancraft helps with templates, saved materials and services, and an AI draft.",
+    ctaButton: "Try free for 7 days",
+    ctaSubline: "No payment details. Cancel any time.",
+  },
+  errors: {
+    NO_FILE: "Choose a file or paste the text of your quote.",
+    TEXT_TOO_SHORT: "The text is too short to check. Paste the whole quote.",
+    TEXT_TOO_LONG: "The text is too long. The limit is 20,000 characters.",
+    UNSUPPORTED_TYPE: "That file type does not work. Upload a PDF, JPG or PNG file.",
+    FILE_TOO_LARGE: "The file is too large. The limit is 4 MB.",
+    BAD_REQUEST: "The request was incomplete. Please try again.",
+    NO_KEY: "To check your own quote, this prototype needs an API key.",
+    NOT_A_QUOTE: "That does not look like a quote.",
+    TOO_MANY_REQUESTS: "Too many checks in a short time. Please wait a minute.",
+    INVALID_KEY: "Your API key was rejected. Please check it.",
+    NO_CREDIT: "Your AI account has run out of credit.",
+    RATE_LIMITED: "The AI provider is slowing requests down. Please try again shortly.",
+    OVERLOADED: "The AI provider is overloaded right now. Please try again shortly.",
+    BLOCKED: "The AI provider declined to analyse this.",
+    TIMEOUT: "The check took too long. Please try again.",
+    BAD_RESPONSE: "The AI did not return a usable result. Please try again.",
+    UNKNOWN: "Something went wrong. Please try again.",
+    generic: "Something went wrong. Please try again.",
+    network: "No connection. Please check your internet.",
+    retry: "Try again",
+    useExample: "See the example",
+  },
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      {
+        q: "What does the Quote Check look at?",
+        a: "The AI works through a fixed checklist in five areas: completeness, clarity of the work, price and payment, protection of your business, and the impression on the customer. That includes things like validity period, a precise description of the work, payment terms and notes on extra costs. For each point you see the matching passage from your quote and wording you can paste in.",
+      },
+      {
+        q: "How is the score worked out?",
+        a: "Each check carries a weight, based on how much it can cost you if it goes wrong. OK earns full points, weak earns half, missing earns none. Checks that do not apply to your quote are left out. All of this adds up to a score from 0 to 100.",
+      },
+      {
+        q: "What happens to my data?",
+        a: "We do not store your file or your API key. The quote is sent through the API to the AI provider you chose, and its API terms apply, so please read them. With some free tiers, such as Gemini's, inputs may be used to improve the provider's services. The analysis replaces customer personal data in the report with [Customer]. The most private option is to paste the text without the customer's name.",
+      },
+      {
+        q: "Why do I need an API key?",
+        a: "This is a concept prototype without its own AI access, so it runs on your own key from Anthropic (Claude) or Google (Gemini). The key stays in your browser tab and is sent with each check, but it is not stored. A finished version would run on the provider's own servers and would not need a key from you. The example quote works without a key.",
+      },
+      {
+        q: "Is this legal advice?",
+        a: "No. The check is an automated assessment, not legal or tax advice. Much of what makes a quote strong is good practice rather than a fixed legal requirement. The AI can be wrong, so review every suggestion before you use it. For legal questions, ask a solicitor or your trade body.",
+      },
+      {
+        q: "Which files can I check?",
+        a: "You can upload PDF, JPG and PNG files up to 4 MB, including a photo or a scan. Or you paste the text of your quote, which is the quickest way. Large images are resized in your browser before upload.",
+      },
+      {
+        q: "Does it work for my trade?",
+        a: "The check is built for quotes from trade businesses, from painters to electricians. The AI recognises your trade itself and checks what fits your quote and your type of customer. Very specialised quotes, such as long bills of quantities, it can only rate roughly.",
+      },
+    ],
+  },
+  ctaBand: {
+    title: "Better quotes. Written faster.",
+    text: "With plancraft you create quotes and invoices in one place. Try it free for 7 days.",
+    button: "Try plancraft for free",
+  },
+  footer: {
+    disclaimer:
+      "The Quote Check is an automated assessment and not legal or tax advice.",
+    prototypeNote: "Concept prototype. Not an official plancraft product.",
+    privacy: "We do not store files or API keys.",
   },
 };
 
