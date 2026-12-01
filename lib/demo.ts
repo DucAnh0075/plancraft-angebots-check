@@ -274,11 +274,13 @@ const ENTRIES: Record<string, Entry> = {
     status: "missing",
     evidence: null,
     de: {
-      finding: "Es gibt kein Ablaufdatum und keine Bindefrist.",
+      finding:
+        "Es gibt kein Ablaufdatum, also ist unklar, wie lange du an den Preis gebunden bist und der Kunde annehmen kann.",
       suggestion: "Schreibe: \"Dieses Angebot ist bindend bis zum 31.12.2026.\"",
     },
     en: {
-      finding: "There is no expiry date and no validity period.",
+      finding:
+        "There is no expiry date, so it is unclear how long you are bound to the price and the customer can accept.",
       suggestion: "Write: \"This quote is valid until 31 December 2026.\"",
     },
   },
@@ -413,13 +415,13 @@ const ENTRIES: Record<string, Entry> = {
     evidence: "Gewährleistung: 6 Monate auf alle ausgeführten Arbeiten.",
     de: {
       finding:
-        "Die auf 6 Monate verkürzte Gewährleistung ist gegenüber Privatkunden meist unwirksam und wirkt irreführend.",
+        "Die auf 6 Monate verkürzte Gewährleistung unterschreitet die gesetzliche Frist und kann gegenüber Privatkunden als vorformulierte Klausel unwirksam sein.",
       suggestion:
         "Schreibe: \"Es gelten die gesetzlichen Mängelansprüche.\" oder nenne nur eine echte Zusatzgarantie mit Bedingungen.",
     },
     en: {
       finding:
-        "A warranty shortened to 6 months is usually void against private customers and reads as misleading.",
+        "A warranty shortened to 6 months falls below the statutory period and can be void against private customers as a standard-terms clause.",
       suggestion:
         "Write: \"Statutory defect rights apply.\" or name only a genuine extra guarantee with its terms.",
     },

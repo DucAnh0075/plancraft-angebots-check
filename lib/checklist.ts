@@ -96,8 +96,8 @@ export const CHECKLIST: ChecklistItem[] = [
       en: "Without customer and site named, you can hardly prove which job the price covered, and in a dispute about scope you have nothing to point to.",
     },
     fixExample: {
-      de: "Angebot für Frau Erika Beispiel, Beispielweg 5, 12345 Musterstadt. Objekt: 3-Zimmer-Wohnung, 2. OG links, ca. 72 m² Wohnfläche.",
-      en: "Quote for Ms Erika Example, 5 Example Road, Exampletown EX1 1AA. Job site: 3-bedroom flat, 2nd floor left, approx. 72 m² floor area.",
+      de: "Angebot für Herrn Max Muster, Musterweg 1, 12345 Musterstadt. Objekt: 3-Zimmer-Wohnung, 2. OG links, ca. 72 m² Wohnfläche.",
+      en: "Quote for Mr Max Sample, 1 Sample Road, Exampletown EX1 1AA. Job site: 3-bedroom flat, 2nd floor left, approx. 72 m² floor area.",
     },
     sources: [DHZ_REPLY, FMB],
   },
@@ -132,7 +132,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "BEST-PRACTICE",
     title: { de: "Leistung pro Position beschrieben", en: "Work described per line item" },
     lookFor:
-      "ok = each priced position says WHAT is done, WHERE (room or component) and HOW (work steps in sequence, e.g. 'Risse ausbessern, grundieren, zweimal streichen'); a layperson could tell what is included. weak = positions with only a trade term ('Wände streichen', 'Dachsanierung') or a single lump-sum position for the whole job. missing = no description of the work at all. Statutory duty to describe essential features exists only for off-premises/distance contracts and service providers; otherwise it is practice.",
+      "ok = each priced position says WHAT is done, WHERE (room or component) and HOW (work steps in sequence, e.g. 'Risse ausbessern, grundieren, zweimal streichen'); a layperson could tell what is included. weak = positions with only a trade term ('Wände streichen', 'Dachsanierung') or a single lump-sum position for the whole job. missing = no description of the work at all.",
     whyItMatters: {
       de: "Wenn nicht steht, was enthalten ist, streitet ihr hinterher darüber, und im Zweifel zahlst du die Zusatzarbeit aus eigener Tasche, weil der Kunde \"alles\" erwartet hat.",
       en: "If the quote does not say what is included, you argue about it afterwards, and you often end up paying for the extra work yourself because the customer expected \"everything\".",
@@ -268,8 +268,8 @@ export const CHECKLIST: ChecklistItem[] = [
     lookFor:
       "ok = for a private customer the document shows a total price including VAT, clearly highlighted (the figure the customer actually pays). weak = gross total present but buried, or net total shown larger/first with gross elsewhere. missing = only net amounts (e.g. 'zzgl. MwSt.' with a net total) for a private customer. na if the customer is a business (net prices are normal in B2B). If the document does not say, treat a private household address and a private person's name as private. Do not claim certainty that the law applies to every individual quote.",
     whyItMatters: {
-      de: "Zeigst du Privatkunden nur Nettopreise, wirkst du 19 % günstiger als du bist, der Kunde ist am Ende überrascht, und du riskierst eine Abmahnung wegen der Preisangabenverordnung.",
-      en: "If you show private customers only net prices, you look 19 % cheaper than you are, the customer is surprised at the end, and in Germany you risk a warning letter for breaching price-indication rules.",
+      de: "Zeigst du Privatkunden nur Nettopreise, zahlt der Kunde am Ende 19 % mehr als der Preis, den er zuerst sieht, und du riskierst eine Abmahnung wegen der Preisangabenverordnung.",
+      en: "If you show private customers only net prices, the final bill is 19 % higher than the price the customer first sees, and in Germany you risk a warning letter for breaching price-indication rules.",
     },
     fixExample: {
       de: "Gesamtpreis brutto (inkl. 19 % MwSt.): 3.697,93 EUR. Davon Nettobetrag 3.107,50 EUR und MwSt. 590,43 EUR.",
@@ -291,10 +291,10 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-QUOTE",
     title: { de: "Bindefrist mit festem Datum", en: "Quote validity with a fixed date" },
     lookFor:
-      "ok = an expiry date written as a calendar date ('gültig bis 31.12.2026'), or a duration together with the quote date. weak = 'Angebot gilt 4 Wochen' without a quote date, 'zeitnah', 'solange Vorrat reicht'. missing = nothing. No statute requires a validity period; a fixed date is the safe form.",
+      "ok = an expiry date written as a calendar date ('gültig bis 31.12.2026'), or a duration together with the quote date. weak = 'Angebot gilt 4 Wochen' without a quote date, 'zeitnah', 'solange Vorrat reicht'. missing = nothing. No statute requires a validity period; without one an offer can only be accepted within the time a reply is normally expected (§ 147 Abs. 2 BGB), which is uncertain, so a fixed date is the safe form.",
     whyItMatters: {
-      de: "Ohne Frist kann der Kunde dein Angebot nach Monaten zum alten Preis annehmen, obwohl Material und Löhne gestiegen sind, und du musst trotzdem liefern oder Schadensersatz fürchten.",
-      en: "Without an expiry date a customer can accept months later at the old price, even though materials and wages have risen, and you are stuck with it.",
+      de: "Ohne Frist ist unklar, wie lange dein Angebot bindet. Nimmt der Kunde spät an, musst du womöglich zum alten Preis arbeiten, obwohl Material und Löhne gestiegen sind.",
+      en: "Without an expiry date it is unclear how long your price binds you. If the customer accepts late, you may have to work at the old price although materials and wages have gone up.",
     },
     fixExample: {
       de: "Dieses Angebot ist bindend bis zum 31.12.2026. Danach erstelle ich es gern neu.",
@@ -473,7 +473,7 @@ export const CHECKLIST: ChecklistItem[] = [
     lookFor:
       "ok = either a short validity period backing the price (then ok without a clause; also ok for short jobs starting within about 4 months) OR a clause that names the material, the trigger and the calculation, and applies in both directions. weak = a generic 'Preisänderungen vorbehalten' or 'Preise freibleibend' in a quote that otherwise claims to be a fixed price. missing = neither a short validity nor a clause, in a job with long lead time (over four months) or volatile materials (roof timber, insulation, copper).",
     whyItMatters: {
-      de: "Steigt ein Rohstoff zwischen Angebot und Auftrag, trägst du den Verlust, wenn dein Festpreis nichts anderes sagt, und eine vage Klausel hilft dir nicht, weil sie bei Privatkunden regelmäßig unwirksam ist.",
+      de: "Steigt ein Rohstoff zwischen Angebot und Auftrag, trägst du den Verlust, wenn dein Festpreis nichts anderes sagt, und eine vage Klausel hilft dir nicht, weil sie in Standardbedingungen gegenüber Privatkunden unwirksam sein kann.",
       en: "If material prices rise between quote and job, you carry the loss under a fixed price, and a vague clause will not rescue you (in the UK a trader cannot charge more merely because costs went up).",
     },
     fixExample: {
@@ -496,7 +496,7 @@ export const CHECKLIST: ChecklistItem[] = [
       "Applies only when the customer is private AND the document indicates the offer is made or the order signed at the customer's home or elsewhere outside the business premises (e.g. 'Besichtigung vor Ort', 'Auftragserteilung durch Unterschrift vor Ort', 'bei Annahme vor Ort'). ok = the quote includes or clearly refers to a complete cancellation notice (DE: Widerrufsbelehrung with model withdrawal form; UK: 14-day cancellation notice and form) handed over before signing. weak = a one-line 'Widerruf nach Gesetz' or a reworded notice. missing = nothing, although the document shows on-site signing. na for business customers, when acceptance is only by email after a survey visit, or when the setting is unknown (then add a hint instead of marking missing). Do not assert a legal conclusion about survey visits.",
     whyItMatters: {
       de: "Fehlt die Belehrung, kann der Kunde bis zu 12 Monate und 14 Tage widerrufen, und wenn du schon gearbeitet hast, bleibst du im schlimmsten Fall auf Lohn und Material sitzen.",
-      en: "Without the notice the customer can cancel for up to 12 months and 14 days (UK: 12 months), and if you have already worked you may get no pay for the work.",
+      en: "Without the notice the customer can cancel for up to a year and 14 days, and if you have already worked you may get no pay for the work.",
     },
     fixExample: {
       de: "Widerrufsrecht: Als Verbraucher können Sie diesen Vertrag innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die vollständige Belehrung und das Muster-Widerrufsformular erhalten Sie mit diesem Angebot (Anlage).",
@@ -543,10 +543,10 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-RELATED",
     title: { de: "Gewährleistung korrekt formuliert", en: "Warranty wording is lawful" },
     lookFor:
-      "ok = no statement that weakens statutory rights (silence is ok, because it defaults to the law), or an explicit reference to the statutory warranty ('Es gelten die gesetzlichen Mängelansprüche') possibly plus a clearly marked extra guarantee (what, how long). weak = a vague 'Garantie' without duration or terms, a shortened period for consumers (e.g. '6 Monate Gewährleistung'), or a clause excluding liability. Rate missing only if the quote promises a guarantee with no terms at all. Do not state a limitation period for painters.",
+      "ok = no statement that weakens statutory rights (silence is ok, because it defaults to the law), or an explicit reference to the statutory warranty ('Es gelten die gesetzlichen Mängelansprüche') possibly plus a clearly marked extra guarantee (what, how long). weak = a vague 'Garantie' without duration or terms, a period shortened below the statutory one for consumers (e.g. '6 Monate Gewährleistung'), or a clause excluding or restricting liability. Never use missing here (silence defaults to the statutory warranty). Do not state a limitation period for painters.",
     whyItMatters: {
-      de: "Eine zu kurze oder vage Gewährleistungsklausel hilft dir nicht, weil sie gegenüber Verbrauchern meist unwirksam ist, und ein überzogenes \"Garantie\"-Versprechen bindet dich selbst.",
-      en: "A shortened or vague warranty clause does not protect you because it is usually void against consumers, and any \"guarantee\" you promise binds you.",
+      de: "Eine zu kurze oder vage Gewährleistungsklausel hilft dir nicht, weil eine vorformulierte Verkürzung gegenüber Verbrauchern unwirksam sein kann, und ein überzogenes \"Garantie\"-Versprechen bindet dich selbst.",
+      en: "A shortened or vague warranty clause does not protect you because a shortened standard-terms clause can be void against consumers, and any \"guarantee\" you promise binds you.",
     },
     fixExample: {
       de: "Es gelten die gesetzlichen Mängelansprüche. Zusätzlich gewähren wir 5 Jahre Herstellergarantie auf das verwendete Dämmsystem; die Bedingungen liegen bei.",
