@@ -25,6 +25,9 @@ export const AiAnalysisSchema = z.object({
   notQuoteReason: z.string().nullable(),
   trade: z.string().nullable(),
   customerType: z.enum(["private", "business", "unknown"]),
+  // Before the texts on purpose: the model lists the customer's data first,
+  // the server then removes these strings from every text (lib/redact.ts).
+  customerData: z.array(z.string()),
   summary: z.string(),
   items: z.array(AiItemAssessmentSchema),
   rewrite: AiRewriteSchema.nullable(),

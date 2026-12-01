@@ -32,6 +32,13 @@ const VALIDATION_CODES: ReadonlyArray<ErrorState["code"]> = [
 
 /** Retrying would repeat a paid call with the same outcome. */
 const NO_RETRY: ReadonlyArray<ErrorState["code"]> = ["INVALID_KEY", "NO_KEY", "NOT_A_QUOTE"];
+/** Errors where entering another key (or switching provider) helps. */
+const KEY_ACTION: ReadonlyArray<ErrorState["code"]> = [
+  "INVALID_KEY",
+  "NO_KEY",
+  "NO_CREDIT",
+  "FREE_TIER_LIMIT",
+];
 
 interface Props {
   t: Dictionary;
@@ -198,7 +205,7 @@ export function InputCard(p: Props) {
                     <button type="button" onClick={p.onExample} className={btnSecondary}>
                       {t.errors.useExample}
                     </button>
-                    {(error.code === "INVALID_KEY" || error.code === "NO_KEY") && (
+                    {KEY_ACTION.includes(error.code) && (
                       <button type="button" onClick={p.onOpenKey} className={btnSecondary}>
                         {t.keyDialog.title}
                       </button>

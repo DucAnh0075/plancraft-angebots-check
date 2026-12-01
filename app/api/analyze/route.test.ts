@@ -37,6 +37,7 @@ const validAnalysis = {
   notQuoteReason: null,
   trade: "Maler",
   customerType: "private",
+  customerData: [],
   summary: "ok",
   items: [
     {
@@ -231,7 +232,8 @@ describe("POST /api/analyze", () => {
 
       expect(readProducer).toHaveBeenCalledTimes(1);
       const [analysis, options] = buildReport.mock.calls[0];
-      expect(analysis).toEqual(validAnalysis);
+      expect(analysis).not.toHaveProperty("customerData");
+      expect(analysis).toEqual({ ...validAnalysis, customerData: undefined });
       expect(options).toEqual({
         market: "DE",
         locale: "de",
@@ -240,6 +242,30 @@ describe("POST /api/analyze", () => {
         fileName: "mein angebot.pdf",
         producer: { tool: "word" },
       });
+    });
+
+    it("removes the customer data the AI listed before building the report", async () => {
+      claudeAnalyze.mockResolvedValue({
+        ...validAnalysis,
+        customerData: ["Familie Becker", "Lindenstraße 5"],
+        summary: "Angebot an Familie Becker.",
+        items: [
+          {
+            id: "validity_period",
+            status: "weak",
+            evidence: "Familie Becker\nLindenstraße 5\n50667 Köln",
+            finding: "f",
+            suggestion: "Betreff: Arbeiten bei [Kunde], Lindenstraße 5, 50667 Köln",
+          },
+        ],
+      });
+      const res = await POST(makeRequest({ text: LONG_TEXT }, withKey()));
+      expect(res.status).toBe(200);
+      const [analysis] = buildReport.mock.calls[0];
+      expect(analysis).not.toHaveProperty("customerData");
+      expect(analysis.summary).toBe("Angebot an [Kunde].");
+      expect(analysis.items[0].evidence).toBe("[Kunde]\n50667 Köln");
+      expect(analysis.items[0].suggestion).toBe("Betreff: Arbeiten bei [Kunde], 50667 Köln");
     });
 
     it("pasted text goes to the provider as text/plain, producer is not read", async () => {
@@ -321,6 +347,16 @@ describe("POST /api/analyze", () => {
       ["INVALID_KEY", gError(403, "PERMISSION_DENIED"), "INVALID_KEY", 401],
       ["NO_CREDIT", gError(402, "RESOURCE_EXHAUSTED", "Prepay credit balance is depleted"), "NO_CREDIT", 402],
       ["RATE_LIMITED", gError(429, "RESOURCE_EXHAUSTED", "Quota exceeded"), "RATE_LIMITED", 429],
+      [
+        "FREE_TIER_LIMIT",
+        gError(
+          429,
+          "RESOURCE_EXHAUSTED",
+          "You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests",
+        ),
+        "FREE_TIER_LIMIT",
+        429,
+      ],
       ["OVERLOADED", gError(503, "UNAVAILABLE"), "OVERLOADED", 503],
       ["BLOCKED", new AnalyzeError("BLOCKED"), "BLOCKED", 422],
       ["TIMEOUT", gError(504, "DEADLINE_EXCEEDED"), "TIMEOUT", 504],

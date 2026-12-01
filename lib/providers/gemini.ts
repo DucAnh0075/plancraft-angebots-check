@@ -99,8 +99,13 @@ function mapError(error: unknown): ProviderErrorCode {
     if (http === 402) return "NO_CREDIT";
     // UNVERIFIED: documented as "free tier unavailable, enable billing".
     if (http === 400 && grpcStatus === "FAILED_PRECONDITION") return "NO_CREDIT";
-    // UNVERIFIED wording of spend-cap 429s; plain RPM/TPM/RPD is RATE_LIMITED.
     if (http === 429) {
+      // Verified live (2026-12): a free-tier key that hits its quota gets
+      // "Quota exceeded for metric: ...generate_content_free_tier_requests"
+      // and the text also says "check your plan and billing details", so this
+      // check must come before the billing one.
+      if (/free[_ ]tier/i.test(message)) return "FREE_TIER_LIMIT";
+      // UNVERIFIED wording of spend-cap 429s; plain RPM/TPM/RPD is RATE_LIMITED.
       return /billing|prepay|spend/i.test(message) ? "NO_CREDIT" : "RATE_LIMITED";
     }
     if (http === 503 || http === 500) return "OVERLOADED";

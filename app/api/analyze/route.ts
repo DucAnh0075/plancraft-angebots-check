@@ -10,6 +10,7 @@ import { readProducer } from "@/lib/pdfMeta";
 import { buildPrompts } from "@/lib/prompt";
 import { getProvider, isProviderId, serverKeyFor } from "@/lib/providers";
 import { checkRateLimit, clientIp } from "@/lib/rateLimit";
+import { redactAnalysis } from "@/lib/redact";
 import { buildReport } from "@/lib/report";
 import { AiAnalysisSchema, getAnalysisJsonSchema } from "@/lib/schema";
 import { errorResponse } from "@/lib/server/http";
@@ -174,7 +175,9 @@ export async function POST(request: Request): Promise<Response> {
       logFailure("BAD_RESPONSE", provider, null);
       return errorResponse("BAD_RESPONSE");
     }
-    const analysis = parsed.data;
+    // Remove the customer data the AI listed from every text, even where the
+    // AI did not follow the redaction rule itself.
+    const analysis = redactAnalysis(parsed.data, locale as Locale);
     if (!analysis.isQuote) {
       return errorResponse("NOT_A_QUOTE", {
         detail: (analysis.notQuoteReason ?? "").slice(0, 200),

@@ -127,6 +127,35 @@ test.describe("key dialog", () => {
     await dialog.getByRole("button", { name: "Key verbergen" }).click();
     await expect(input).toHaveAttribute("type", "password");
   });
+
+  test("shows the free-tier note only while Gemini is selected", async ({ page }) => {
+    await open(page);
+    const dialog = await openKeyDialogViaUpload(page);
+    const note = dialog.getByTestId("gemini-note");
+    await expect(note).toHaveCount(0);
+    await dialog.getByRole("radio", { name: "Gemini (Google)" }).click();
+    await expect(note).toBeVisible();
+    await expect(note).toContainText("Free Tier");
+    await dialog.getByRole("radio", { name: "Claude (Anthropic)" }).click();
+    await expect(note).toHaveCount(0);
+  });
+
+  test("429 FREE_TIER_LIMIT explains the quota and offers to enter another key", async ({
+    page,
+    allowConsole,
+  }) => {
+    allowConsole(/Failed to load resource.*\b429\b/);
+    await seedKey(page);
+    await mockAnalyze(page, fulfillError(429, "FREE_TIER_LIMIT"));
+    await open(page);
+    await uploadDemoPdf(page);
+    await analyzeButton(page).click();
+
+    const alert = page.locator("#analysis-error");
+    await expect(alert).toContainText("kostenlose Kontingent deines Gemini-Keys ist aufgebraucht");
+    await alert.getByRole("button", { name: "Deinen API-Key eintragen" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
 });
 
 test.describe("analysis", () => {
