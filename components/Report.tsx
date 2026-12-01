@@ -21,9 +21,6 @@ interface Props {
   onStartOver: () => void;
 }
 
-function Reveal({ children, className = "" }: { i?: number; children: React.ReactNode; className?: string }) {
-  return <div className={className}>{children}</div>;
-}
 
 function Chip({ label, value }: { label: string; value: string }) {
   return (
@@ -64,7 +61,7 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
             </a>
           </div>
 
-          <Reveal i={0}>
+          <div>
             <h1
               ref={headingRef}
               tabIndex={-1}
@@ -77,9 +74,9 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
                 ? t.report.sourceDemo
                 : fmt(t.report.sourceAi, { model: report.model ?? report.source })}
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal i={1} className="mt-8">
+          <div className="mt-8">
             <section className={`${cardClass} p-5 sm:p-8`} aria-labelledby="summary-title">
               <h2 id="summary-title" className="text-2xl">
                 {t.report.summaryTitle}
@@ -101,10 +98,10 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
                 </div>
               )}
             </section>
-          </Reveal>
+          </div>
 
           {top.length > 0 && (
-            <Reveal i={2} className="mt-12">
+            <div className="mt-12">
               <section aria-labelledby="top-title">
                 <h2 id="top-title" className="text-2xl sm:text-3xl">
                   {t.report.topIssuesTitle}
@@ -123,12 +120,12 @@ export function Report({ t, locale, report, name, onLocaleChange, onStartOver }:
                   ))}
                 </div>
               </section>
-            </Reveal>
+            </div>
           )}
 
-          <Reveal i={3} className="mt-14">
+          <div className="mt-14">
             <h2 className="text-2xl sm:text-3xl">{t.report.categoriesTitle}</h2>
-          </Reveal>
+          </div>
           <div className="mt-6 space-y-12">
             {CATEGORY_ORDER.map((id) => {
               const items = report.items.filter((i) => i.category === id);

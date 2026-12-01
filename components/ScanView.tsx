@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_ORDER } from "@/lib/constants";
 import type { Dictionary } from "@/lib/i18n";
-import type { QuoteReport } from "@/lib/types";
+import type { Locale, QuoteReport } from "@/lib/types";
 import { DocumentStage, type ScanSource } from "./DocumentStage";
 import { useReducedMotion } from "./hooks";
 import { btnSecondary, IconCheck } from "./ui";
@@ -17,6 +17,7 @@ const FINISH_MS = 650;
 
 interface Props {
   t: Dictionary;
+  locale: Locale;
   source: ScanSource;
   name: string;
   mode: "demo" | "real";
@@ -45,11 +46,12 @@ function StepIcon({ state }: { state: "done" | "active" | "pending" }) {
   return <span className="size-5 shrink-0 rounded-full border border-white/25" aria-hidden="true" />;
 }
 
-export function ScanView({ t, source, name, mode, result, onComplete, onCancel }: Props) {
+export function ScanView({ t, locale, source, name, mode, result, onComplete, onCancel }: Props) {
   const reduced = useReducedMotion();
   const [elapsed, setElapsed] = useState(0);
   const [finishing, setFinishing] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const mobileHeadingRef = useRef<HTMLHeadingElement>(null);
   const completeRef = useRef(onComplete);
   useEffect(() => {
     completeRef.current = onComplete;
@@ -90,7 +92,8 @@ export function ScanView({ t, source, name, mode, result, onComplete, onCancel }
   const state = (i: number) => (i < active ? "done" : i === active ? "active" : "pending");
 
   useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
+    const visible = [headingRef.current, mobileHeadingRef.current].find((el) => el && el.offsetParent !== null);
+    visible?.focus({ preventScroll: true });
   }, []);
 
   const bar = (
@@ -184,10 +187,10 @@ export function ScanView({ t, source, name, mode, result, onComplete, onCancel }
 
       {/* Stage */}
       <main className="grid flex-1 place-items-center overflow-hidden px-5 py-8 sm:px-8 lg:py-10">
-        <h2 className="sr-only lg:hidden" tabIndex={-1}>
+        <h2 ref={mobileHeadingRef} className="sr-only lg:hidden outline-none" tabIndex={-1}>
           {t.analyzing.title}: {name}
         </h2>
-        <DocumentStage t={t} source={source} name={name} />
+        <DocumentStage t={t} locale={locale} source={source} name={name} />
       </main>
 
       <div className="sr-only" aria-live="polite" role="status">

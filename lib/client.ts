@@ -33,8 +33,14 @@ export async function fetchConfig(): Promise<AppConfig> {
     models: { claude: "", gemini: "" },
   };
   try {
-    const res = await fetch("/api/config", { cache: "no-store" });
-    if (!res.ok) return fallback;
+    const res = await fetch("/api/config", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      void res.body?.cancel();
+      return fallback;
+    }
     const data = (await res.json()) as Partial<AppConfig>;
     return {
       serverProviders: Array.isArray(data.serverProviders)
@@ -93,6 +99,7 @@ export async function analyzeQuote(params: AnalyzeParams): Promise<QuoteReport> 
     } catch {
       if (res.status === 413) code = "FILE_TOO_LARGE";
       else if (res.status === 429) code = "TOO_MANY_REQUESTS";
+      else if (res.status === 504 || res.status === 408) code = "TIMEOUT";
     }
     throw new ApiClientError(code, detail);
   }

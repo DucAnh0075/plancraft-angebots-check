@@ -10,6 +10,7 @@ export interface RenderedPdf {
 
 export async function renderPdfPages(
   source: ArrayBuffer,
+  isCancelled: () => boolean = () => false,
   maxPages = 2,
   targetWidth = 900,
 ): Promise<RenderedPdf> {
@@ -19,23 +20,29 @@ export async function renderPdfPages(
     import.meta.url,
   ).toString();
 
+  // The loading task owns the worker: destroy it on every path (success,
+  // corrupt or password-protected PDF, cancelled scan).
   const task = pdfjs.getDocument({ data: new Uint8Array(source) });
-  const doc = await task.promise;
-  const pages: string[] = [];
-  const count = Math.min(doc.numPages, maxPages);
-  for (let i = 1; i <= count; i++) {
-    const page = await doc.getPage(i);
-    const base = page.getViewport({ scale: 1 });
-    const scale = targetWidth / base.width;
-    const viewport = page.getViewport({ scale });
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.floor(viewport.width);
-    canvas.height = Math.floor(viewport.height);
-    await page.render({ canvas, viewport }).promise;
-    pages.push(canvas.toDataURL("image/jpeg", 0.85));
-    page.cleanup();
+  try {
+    const doc = await task.promise;
+    const pages: string[] = [];
+    const count = Math.min(doc.numPages, maxPages);
+    for (let i = 1; i <= count; i++) {
+      if (isCancelled()) break;
+      const page = await doc.getPage(i);
+      const base = page.getViewport({ scale: 1 });
+      const viewport = page.getViewport({ scale: targetWidth / base.width });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      await page.render({ canvas, viewport }).promise;
+      pages.push(canvas.toDataURL("image/jpeg", 0.85));
+      canvas.width = 0;
+      canvas.height = 0;
+      page.cleanup();
+    }
+    return { pages, totalPages: doc.numPages };
+  } finally {
+    await task.destroy();
   }
-  const totalPages = doc.numPages;
-  void task.destroy();
-  return { pages, totalPages };
 }

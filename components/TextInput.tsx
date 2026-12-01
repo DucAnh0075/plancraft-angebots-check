@@ -3,16 +3,19 @@
 import { useId } from "react";
 import { MAX_TEXT_CHARS, MIN_TEXT_CHARS } from "@/lib/constants";
 import { fmt, type Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/types";
 import { fieldClass } from "./ui";
 
 interface Props {
   t: Dictionary;
+  locale: Locale;
   value: string;
   onChange: (v: string) => void;
 }
 
-export function TextInput({ t, value, onChange }: Props) {
+export function TextInput({ t, locale, value, onChange }: Props) {
   const id = useId();
+  const numLocale = locale === "de" ? "de-DE" : "en-GB";
   const count = value.trim().length;
   const tooLong = count > MAX_TEXT_CHARS;
   return (
@@ -35,11 +38,10 @@ export function TextInput({ t, value, onChange }: Props) {
         <span>{t.upload.pasteHint}</span>
         <span
           className={tooLong ? "text-error" : count > 0 && count < MIN_TEXT_CHARS ? "text-warning" : ""}
-          aria-live="polite"
         >
           {fmt(t.upload.pasteCounter, {
-            count: count.toLocaleString("de-DE"),
-            max: MAX_TEXT_CHARS.toLocaleString("de-DE"),
+            count: count.toLocaleString(numLocale),
+            max: MAX_TEXT_CHARS.toLocaleString(numLocale),
           })}
         </span>
       </div>

@@ -3,11 +3,10 @@
 import { useId, useRef } from "react";
 import { CATEGORY_ORDER } from "@/lib/constants";
 import type { Dictionary } from "@/lib/i18n";
-import type { ApiErrorCode, Market, ProviderId } from "@/lib/types";
+import type { ApiErrorCode, Locale, Market, ProviderId } from "@/lib/types";
 import { TextInput } from "./TextInput";
 import { UploadZone } from "./UploadZone";
 import {
-  btnGhost,
   btnPrimary,
   btnSecondary,
   cardClass,
@@ -31,8 +30,13 @@ const VALIDATION_CODES: ReadonlyArray<ErrorState["code"]> = [
   "FILE_TOO_LARGE",
 ];
 
+/** Retrying would repeat a paid call with the same outcome. */
+const NO_RETRY: ReadonlyArray<ErrorState["code"]> = ["INVALID_KEY", "NO_KEY", "NOT_A_QUOTE"];
+
 interface Props {
   t: Dictionary;
+  busy: boolean;
+  locale: Locale;
   tab: InputTab;
   onTab: (t: InputTab) => void;
   file: File | null;
@@ -152,7 +156,7 @@ export function InputCard(p: Props) {
               />
             </div>
             <div id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden={p.tab !== "text"}>
-              <TextInput t={t} value={p.text} onChange={p.onText} />
+              <TextInput t={t} locale={p.locale} value={p.text} onChange={p.onText} />
             </div>
           </div>
 
@@ -174,8 +178,9 @@ export function InputCard(p: Props) {
           {error && (
             <div
               role="alert"
-              id={errId}
-              className="mt-6 flex gap-3 rounded-control border border-error/40 bg-error/10 p-4"
+              id="analysis-error"
+              tabIndex={-1}
+              className="mt-6 flex gap-3 rounded-control border border-error/40 bg-error/10 p-4 outline-none"
             >
               <IconAlert className="mt-0.5 shrink-0 text-error" />
               <div className="min-w-0 flex-1">
@@ -185,9 +190,11 @@ export function InputCard(p: Props) {
                 </p>
                 {showActions && (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <button type="button" onClick={p.onAnalyze} className={btnSecondary}>
-                      {t.errors.retry}
-                    </button>
+                    {!NO_RETRY.includes(error.code) && (
+                      <button type="button" onClick={p.onAnalyze} disabled={p.busy} className={btnSecondary}>
+                        {t.errors.retry}
+                      </button>
+                    )}
                     <button type="button" onClick={p.onExample} className={btnSecondary}>
                       {t.errors.useExample}
                     </button>
@@ -202,21 +209,32 @@ export function InputCard(p: Props) {
             </div>
           )}
 
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-start">
             <button
               type="button"
               onClick={p.onAnalyze}
-              disabled={p.preparing}
+              disabled={p.preparing || p.busy}
               aria-describedby={error ? errId : undefined}
               className={`${btnPrimary} w-full sm:w-auto`}
             >
               {t.upload.analyze}
             </button>
-            <div className="flex flex-col items-start sm:ml-2">
-              <button type="button" onClick={p.onExample} className={`${btnGhost} !min-h-11`}>
+            <div className="flex flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={p.onExample}
+                disabled={p.busy}
+                aria-describedby={`${errId}-example-hint`}
+                className={`${btnSecondary} !min-h-12 w-full !px-8 !text-base sm:w-auto`}
+              >
                 {t.upload.tryExample}
               </button>
-              <span className="text-[13px] text-muted -mt-1">{t.upload.tryExampleHint}</span>
+              <span
+                id={`${errId}-example-hint`}
+                className="text-center text-[13px] text-muted sm:text-left sm:pl-2"
+              >
+                {t.upload.tryExampleHint}
+              </span>
             </div>
           </div>
 

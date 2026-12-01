@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { DEMO_PDF_PATH } from "@/lib/demo";
 import { fmt, type Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/types";
 
 export type ScanSource =
   | { kind: "file"; file: File }
@@ -28,7 +29,7 @@ function useDocument(source: ScanSource): Doc {
     async function loadPdf(read: () => Promise<ArrayBuffer>) {
       try {
         const { renderPdfPages } = await import("./pdfRender");
-        const r = await renderPdfPages(await read());
+        const r = await renderPdfPages(await read(), () => cancelled);
         set({ state: "pdf", pages: r.pages, total: r.totalPages });
       } catch {
         set({ state: "skeleton" });
@@ -74,19 +75,20 @@ function Skeleton({ name }: { name: string }) {
 }
 
 interface Props {
+  locale: Locale;
   t: Dictionary;
   source: ScanSource;
   name: string;
 }
 
-export function DocumentStage({ t, source, name }: Props) {
+export function DocumentStage({ t, locale, source, name }: Props) {
   const doc = useDocument(source);
 
   let detail = "";
   if (source.kind === "text") {
-    detail = fmt(t.scan.charactersDetected, { count: source.text.trim().length.toLocaleString("de-DE") });
+    detail = fmt(t.scan.charactersDetected, { count: source.text.trim().length.toLocaleString(locale === "de" ? "de-DE" : "en-GB") });
   } else if (doc.state === "pdf") {
-    detail = fmt(t.scan.pagesDetected, { count: doc.total });
+    detail = doc.total === 1 ? t.scan.pageDetected : fmt(t.scan.pagesDetected, { count: doc.total });
   } else if (doc.state === "image") {
     detail = name;
   }

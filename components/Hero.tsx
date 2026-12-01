@@ -11,6 +11,8 @@ function splitTitle(title: string): [string, string] {
     const len = m ? m[0].length : 3;
     return [title.slice(0, dash + len), title.slice(dash + len)];
   }
+  const comma = title.indexOf(", ");
+  if (comma > 0) return [title.slice(0, comma + 2), title.slice(comma + 2)];
   const words = title.split(" ");
   if (words.length < 4) return [title, ""];
   return [words.slice(0, -2).join(" ") + " ", words.slice(-2).join(" ")];

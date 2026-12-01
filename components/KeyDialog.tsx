@@ -21,6 +21,8 @@ interface Props {
   initialProvider: ProviderId;
   onSaved: (provider: ProviderId) => void;
   onClose: () => void;
+  /** Shown at the top, e.g. "key rejected". */
+  notice?: string;
   onUseExample: () => void;
 }
 
@@ -30,7 +32,7 @@ const PROVIDERS: ProviderId[] = ["claude", "gemini"];
  * Modal built on the native <dialog>: showModal() gives a focus trap, inert
  * background and Esc handling. The key never leaves sessionStorage.
  */
-export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }: Props) {
+export function KeyDialog({ t, notice, initialProvider, onSaved, onClose, onUseExample }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const titleId = useId();
@@ -57,8 +59,8 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
     setShow(false);
   };
 
-  const save = (e: React.FormEvent) => {
-    e.preventDefault();
+  const save = () => {
+
     const trimmed = value.trim();
     if (!KEY_PATTERNS[provider].test(trimmed)) {
       setInvalid(true);
@@ -86,7 +88,7 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
       }}
       className="m-auto w-[min(32rem,calc(100vw-1.5rem))] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-card border border-border bg-surface-deep p-0 text-fg backdrop:bg-black/70"
     >
-      <form onSubmit={save} className="p-6 sm:p-8" noValidate>
+      <div className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-2xl">
             {t.keyDialog.title}
@@ -100,6 +102,11 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
             <IconX />
           </button>
         </div>
+        {notice && (
+          <p role="alert" className="mt-3 rounded-control border border-error/40 bg-error/10 p-3 text-sm">
+            {notice}
+          </p>
+        )}
         <p className="mt-3 text-muted">{t.keyDialog.intro}</p>
 
         <div
@@ -137,10 +144,16 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
               setInvalid(false);
             }}
             placeholder={t.keyDialog.keyPlaceholder[provider]}
-            autoComplete="off"
+            autoComplete="new-password"
             autoCapitalize="off"
             autoCorrect="off"
             spellCheck={false}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                save();
+              }
+            }}
             data-1p-ignore
             data-lpignore="true"
             aria-invalid={invalid}
@@ -151,7 +164,7 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
             type="button"
             onClick={() => setShow((s) => !s)}
             aria-pressed={show}
-            aria-label={show ? "Hide" : "Show"}
+            aria-label={show ? t.scan.hideKey : t.scan.showKey}
             className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-muted hover:text-fg"
           >
             {show ? <IconEyeOff /> : <IconEye />}
@@ -180,7 +193,7 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
           <button type="button" onClick={() => ref.current?.close()} className={btnSecondary}>
             {t.keyDialog.cancel}
           </button>
-          <button type="submit" className={`${btnPrimary} !min-h-12`}>
+          <button type="button" onClick={save} className={`${btnPrimary} !min-h-12`}>
             {t.keyDialog.save}
           </button>
         </div>
@@ -195,7 +208,7 @@ export function KeyDialog({ t, initialProvider, onSaved, onClose, onUseExample }
             </button>
           )}
         </div>
-      </form>
+      </div>
     </dialog>
   );
 }
