@@ -37,6 +37,10 @@ const NOT_FOUND: Record<Locale, string> = {
   de: "Nicht im Angebot gefunden.",
   en: "Not found in the quote.",
 };
+const NOT_APPLICABLE_UNKNOWN: Record<Locale, string> = {
+  de: "Gilt nur, falls dein Kunde privat ist – aus dem Angebot nicht erkennbar.",
+  en: "Only applies if your customer is a private individual – not clear from the quote.",
+};
 const NOT_APPLICABLE: Record<Locale, string> = {
   de: "Trifft auf dieses Angebot nicht zu.",
   en: "Does not apply to this quote.",
@@ -68,7 +72,10 @@ export function buildReport(
     }
     if (isNotApplicable(def, analysis.customerType)) {
       if (status !== "na") {
-        finding = NOT_APPLICABLE[locale];
+        finding =
+          analysis.customerType === "unknown"
+            ? NOT_APPLICABLE_UNKNOWN[locale]
+            : NOT_APPLICABLE[locale];
         evidence = null;
       }
       status = "na";

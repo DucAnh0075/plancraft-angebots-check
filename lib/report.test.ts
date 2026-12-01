@@ -111,9 +111,41 @@ describe("buildReport", () => {
     expect(r.score.total).toBeLessThan(10);
   });
 
-  it("does not force na for unknown customers", () => {
-    const r = buildReport(analysis([], { customerType: "unknown" }), opts);
-    expect(r.items.find((i) => i.id === "gross_price_consumer_de")?.status).toBe("missing");
+  it("forces na for private-only items when the customer is unknown, with an unknown-specific finding", () => {
+    const r = buildReport(
+      analysis([item("gross_price_consumer_de", "missing")], { customerType: "unknown" }),
+      opts,
+    );
+    const g = r.items.find((i) => i.id === "gross_price_consumer_de")!;
+    expect(g).toMatchObject({ status: "na", suggestion: null, evidence: null, max: 0 });
+    expect(g.finding).toBe("Gilt nur, falls dein Kunde privat ist – aus dem Angebot nicht erkennbar.");
+    const en = buildReport(analysis([], { customerType: "unknown" }), { ...opts, locale: "en" });
+    expect(en.items.find((i) => i.id === "withdrawal_info")?.finding).toMatch(/private individual/);
+    // items for both customer types stay applicable
+    expect(r.items.find((i) => i.id === "scope_description")?.status).toBe("missing");
+  });
+
+  it("keeps the AI's own finding when it already answered na for an unknown customer", () => {
+    const r = buildReport(
+      analysis([item("gross_price_consumer_de", "na", { finding: "Kundentyp unklar, Hinweis X" })], {
+        customerType: "unknown",
+      }),
+      opts,
+    );
+    expect(r.items.find((i) => i.id === "gross_price_consumer_de")).toMatchObject({
+      status: "na",
+      finding: "Kundentyp unklar, Hinweis X",
+    });
+  });
+
+  it("keeps the generic text when a known customer type forces na", () => {
+    const r = buildReport(
+      analysis([item("gross_price_consumer_de", "missing")], { customerType: "business" }),
+      opts,
+    );
+    expect(r.items.find((i) => i.id === "gross_price_consumer_de")?.finding).toBe(
+      "Trifft auf dieses Angebot nicht zu.",
+    );
   });
 
   it("resolves localized texts", () => {

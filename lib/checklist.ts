@@ -474,7 +474,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "BEST-PRACTICE",
     title: { de: "Preisanpassung bei Materialkosten", en: "Material price change clause" },
     lookFor:
-      "Judge only price protection; the missing validity date itself is judged under validity_period. Exactly one status applies. ok = a validity date is given, OR a clause that names the material, the trigger and the calculation and works in both directions, OR the document gives no sign of a long lead time (start within about four months) and has no price reservation. weak = a generic reservation ('Preisänderungen vorbehalten', 'Änderungen vorbehalten', 'Preise freibleibend') that names no material, trigger or calculation, without a validity date or proper clause. missing = no validity date, no clause and no reservation, AND the document shows a long lead time (start more than four months away) or volatile materials (roof timber, insulation, copper). Never advise a price-increase clause for work starting within four months towards private customers (void in standard terms, § 309 Nr. 1 BGB): advise a validity date instead. A clause is only worth suggesting for business customers or for work starting later than four months.",
+      "Judge only price protection; the missing validity date itself is judged under validity_period. Exactly one status applies. ok = a validity date is given, OR a clause that names the material, the trigger and the calculation and works in both directions, OR the document gives no sign of a long lead time (start within about four months) and names no volatile materials (roof timber, insulation, copper) and has no price reservation. weak = a generic reservation ('Preisänderungen vorbehalten', 'Änderungen vorbehalten', 'Preise freibleibend') that names no material, trigger or calculation, without a validity date or proper clause. missing = no validity date, no clause and no reservation, AND the document shows a long lead time (start more than four months away) or names volatile materials (roof timber, insulation, copper). Never advise a price-increase clause towards private customers for work to be delivered within four months after the contract is concluded (void in standard terms, § 309 Nr. 1 BGB; the four months run from conclusion of the contract, not from the start date): advise a validity date instead. A clause is only worth suggesting for business customers or for work delivered later than four months after the contract.",
     whyItMatters: {
       de: "Steigt ein Rohstoff zwischen Angebot und Auftrag, trägst du den Verlust, wenn dein Festpreis nichts anderes sagt, und eine vage Klausel hilft dir nicht, weil sie in Standardbedingungen gegenüber Privatkunden unwirksam sein kann.",
       en: "If material prices rise between quote and job, you carry the loss under a fixed price, and a vague clause will not rescue you (in the UK a trader cannot charge more merely because costs went up).",
@@ -700,6 +700,9 @@ export function isNotApplicable(
   item: ChecklistItem,
   customerType: CustomerType,
 ): boolean {
-  if (item.appliesTo === "both" || customerType === "unknown") return false;
+  if (item.appliesTo === "both") return false;
+  // Unknown customer: private-only items are na (research §5 #16: never score
+  // them on a guess). Business-only items stay applicable.
+  if (customerType === "unknown") return item.appliesTo === "private";
   return item.appliesTo !== customerType;
 }

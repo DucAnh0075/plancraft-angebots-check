@@ -93,8 +93,12 @@ describe("isNotApplicable", () => {
     expect(isNotApplicable(gross, "business")).toBe(true);
     expect(isNotApplicable(gross, "private")).toBe(false);
   });
-  it("never forces na when the customer type is unknown or item is for both", () => {
-    expect(isNotApplicable(gross, "unknown")).toBe(false);
+  it("is na for private-only items when the customer type is unknown", () => {
+    expect(isNotApplicable(gross, "unknown")).toBe(true);
+  });
+  it("never forces na for items that apply to both, or business-only items when unknown", () => {
     expect(isNotApplicable(scope, "business")).toBe(false);
+    expect(isNotApplicable(scope, "unknown")).toBe(false);
+    expect(isNotApplicable({ ...gross, appliesTo: "business" }, "unknown")).toBe(false);
   });
 });
