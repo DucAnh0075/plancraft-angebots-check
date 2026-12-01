@@ -40,6 +40,14 @@ GEMINI_MODEL=<model id>
 | `npm test` | Unit tests (Vitest) |
 | `npm run typecheck` | `next typegen && tsc --noEmit` |
 | `npm run lint` | ESLint |
+| `npm run test:e2e` | End-to-end tests (Playwright) |
+
+## Testing
+
+- **Unit tests:** `npm test` (Vitest, `lib/**` and `app/**`).
+- **End-to-end tests:** `npm run test:e2e`. Playwright builds the app and runs the production server on port 3107 (an already running server is reused). Run `npx playwright install chromium` once beforehand. Two projects run in Chromium: desktop (1440x900) and mobile (390x844).
+- **Coverage:** landing in DE/EN and navbar CTA tracking params, the built-in demo (scan view, report with score 47, result CTA), the API-key dialog (format check, key only in the `x-provider-key` header and sessionStorage, rejected-key flow, focus trap, Esc), the success path with the model name, error states (not a quote, text too short, unsupported file, network failure), double-submit protection, FAQ keyboard access, no horizontal scroll at 390px and no console errors.
+- **No real API key is used.** `/api/analyze` and `/api/config` are mocked with `page.route`; the suite needs no network access beyond the local server and makes no paid calls.
 
 ## Project structure
 
