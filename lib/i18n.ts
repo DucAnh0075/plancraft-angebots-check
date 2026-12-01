@@ -170,7 +170,7 @@ const de: Dictionary = {
     intro:
       "Dieser Prototyp läuft mit deinem eigenen KI-Zugang. Trage einen API-Key von Anthropic (Claude) oder Google (Gemini) ein.",
     keyLabel: "API-Key",
-    keyPlaceholder: { claude: "sk-ant-…", gemini: "Your Gemini API key" },
+    keyPlaceholder: { claude: "sk-ant-…", gemini: "Dein Gemini-API-Key" },
     getKeyLink: {
       claude: "Key bei Anthropic erstellen",
       gemini: "Key bei Google AI Studio erstellen",
