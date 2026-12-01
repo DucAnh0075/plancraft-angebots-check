@@ -185,6 +185,15 @@ export function KeyDialog({ t, notice, initialProvider, onSaved, onClose, onUseE
           <IconExternal width={14} height={14} />
         </a>
 
+        {provider === "gemini" && (
+          <p
+            data-testid="gemini-note"
+            className="mt-3 rounded-control border border-warning/40 bg-warning/10 p-3 text-[13px] text-fg"
+          >
+            {t.keyDialog.geminiNote}
+          </p>
+        )}
+
         <p className="mt-3 text-[13px] text-muted">{t.keyDialog.storageNote}</p>
         <p className="mt-1 text-[13px] text-muted">{t.keyDialog.costNote}</p>
 

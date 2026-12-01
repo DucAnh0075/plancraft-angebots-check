@@ -57,6 +57,8 @@ export interface Dictionary {
     getKeyUrl: Record<"claude" | "gemini", string>;
     storageNote: string;
     costNote: string;
+    /** Shown only while Gemini is selected. */
+    geminiNote: string;
     save: string;
     cancel: string;
     remove: string;
@@ -198,6 +200,8 @@ const de: Dictionary = {
       "Der Key wird nur in diesem Browser-Tab gespeichert und bei jeder Prüfung über unseren Server an den KI-Anbieter weitergegeben. Wir speichern ihn nicht und schreiben ihn nicht in Logs.",
     costNote:
       "Die Kosten trägt dein KI-Konto. Eine Analyse kostet meist nur wenige Cent, je nach Anbieter und Modell.",
+    geminiNote:
+      "Hinweis zu Gemini: Mit einem kostenlosen Key (Free Tier) reicht das Kontingent oft nur für wenige Prüfungen. Danach bricht die Analyse ab, bis Google das Limit zurücksetzt. Außerdem darf Google Eingaben im Free Tier zur Verbesserung seiner Dienste nutzen. Für zuverlässige Tests aktiviere die Abrechnung in Google AI Studio oder nutze einen Claude-Key.",
     save: "Speichern und prüfen",
     cancel: "Abbrechen",
     remove: "Key entfernen",
@@ -339,6 +343,8 @@ const de: Dictionary = {
     TOO_MANY_REQUESTS: "Zu viele Prüfungen in kurzer Zeit. Warte bitte eine Minute.",
     INVALID_KEY: "Dein API-Key wurde abgelehnt. Prüfe ihn bitte.",
     NO_CREDIT: "Auf deinem KI-Konto ist kein Guthaben mehr.",
+    FREE_TIER_LIMIT:
+      "Das kostenlose Kontingent deines Gemini-Keys ist aufgebraucht. Warte ein paar Minuten (oder bis morgen), aktiviere die Abrechnung in Google AI Studio oder nutze einen Claude-Key.",
     RATE_LIMITED: "Der KI-Anbieter bremst gerade. Versuche es gleich noch einmal.",
     OVERLOADED: "Der KI-Anbieter ist gerade überlastet. Versuche es gleich noch einmal.",
     BLOCKED: "Der KI-Anbieter hat die Analyse abgelehnt.",
@@ -465,6 +471,8 @@ const en: Dictionary = {
       "The key is kept in this browser tab only and is passed through our server to the AI provider with each check. We do not store it or write it to logs.",
     costNote:
       "Your AI account pays for the usage. A check usually costs just a few pence, depending on provider and model.",
+    geminiNote:
+      "Note on Gemini: with a free key (free tier) the quota often covers only a few checks. After that the check fails until Google resets the limit. Google may also use free-tier inputs to improve its services. For reliable testing, enable billing in Google AI Studio or use a Claude key.",
     save: "Save and check",
     cancel: "Cancel",
     remove: "Remove key",
@@ -606,6 +614,8 @@ const en: Dictionary = {
     TOO_MANY_REQUESTS: "Too many checks in a short time. Please wait a minute.",
     INVALID_KEY: "Your API key was rejected. Please check it.",
     NO_CREDIT: "Your AI account has run out of credit.",
+    FREE_TIER_LIMIT:
+      "Your Gemini key's free quota is used up. Wait a few minutes (or until tomorrow), enable billing in Google AI Studio or use a Claude key.",
     RATE_LIMITED: "The AI provider is slowing requests down. Please try again shortly.",
     OVERLOADED: "The AI provider is overloaded right now. Please try again shortly.",
     BLOCKED: "The AI provider declined to analyse this.",

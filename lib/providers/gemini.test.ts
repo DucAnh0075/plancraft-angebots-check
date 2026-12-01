@@ -128,6 +128,16 @@ describe("gemini.mapError", () => {
     [apiError(400, "FAILED_PRECONDITION", "enable billing"), "NO_CREDIT"],
     [apiError(429, "RESOURCE_EXHAUSTED", "Quota exceeded for requests per minute"), "RATE_LIMITED"],
     [apiError(429, "RESOURCE_EXHAUSTED", "Spend cap reached"), "NO_CREDIT"],
+    // Live wording (2026-12) mentions billing too, but it is the free tier.
+    [
+      apiError(
+        429,
+        "RESOURCE_EXHAUSTED",
+        "You exceeded your current quota, please check your plan and billing details.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-carbon",
+      ),
+      "FREE_TIER_LIMIT",
+    ],
+    [apiError(429, "RESOURCE_EXHAUSTED", "Generate content requests per day limit exceeded on Free Tier."), "FREE_TIER_LIMIT"],
     [apiError(503, "UNAVAILABLE", "overloaded"), "OVERLOADED"],
     [apiError(500, "INTERNAL", "oops"), "OVERLOADED"],
     [apiError(504, "DEADLINE_EXCEEDED", "slow"), "TIMEOUT"],

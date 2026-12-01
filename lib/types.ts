@@ -107,6 +107,13 @@ export interface AiAnalysis {
   /** Detected trade, e.g. "Maler", "Roofer". Null if unclear. */
   trade: string | null;
   customerType: CustomerType;
+  /**
+   * Strings from the document that identify the customer (name forms,
+   * street, phone, email), as listed by the AI. Required in the AI output
+   * schema; the server replaces them in every text with REDACTION_TOKEN and
+   * drops this field before building the report (lib/redact.ts).
+   */
+  customerData?: string[];
   /** Two- or three-sentence overall assessment in the requested locale. */
   summary: string;
   items: AiItemAssessment[];
@@ -237,6 +244,8 @@ export type ApiErrorCode =
 export type ProviderErrorCode =
   | "INVALID_KEY"
   | "NO_CREDIT"
+  /** Gemini free tier quota used up (per minute or per day). */
+  | "FREE_TIER_LIMIT"
   | "RATE_LIMITED"
   | "OVERLOADED"
   | "BLOCKED"

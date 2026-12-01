@@ -35,7 +35,7 @@ describe("getAnalysisJsonSchema", () => {
     expect(schema).not.toHaveProperty("$schema");
     expect(schema.additionalProperties).toBe(false);
     expect(schema.required.sort()).toEqual(
-      ["customerType", "isQuote", "items", "notQuoteReason", "rewrite", "summary", "trade"],
+      ["customerData", "customerType", "isQuote", "items", "notQuoteReason", "rewrite", "summary", "trade"],
     );
   });
 
