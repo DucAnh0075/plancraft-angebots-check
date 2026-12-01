@@ -31,3 +31,20 @@ export const AiAnalysisSchema = z.object({
 });
 
 export type AiAnalysisParsed = z.infer<typeof AiAnalysisSchema>;
+
+/**
+ * JSON Schema sent to the providers as the structured-output schema.
+ * Derived from AiAnalysisSchema (single source of truth). Every object has
+ * `additionalProperties: false` and all keys are required, which is the
+ * subset both Claude (`output_config.format`) and Gemini
+ * (`responseJsonSchema`) accept. The top-level `$schema` key is removed
+ * because neither API documents it.
+ */
+export function getAnalysisJsonSchema(): Record<string, unknown> {
+  const schema = z.toJSONSchema(AiAnalysisSchema, { io: "output" }) as Record<
+    string,
+    unknown
+  >;
+  delete schema.$schema;
+  return schema;
+}
