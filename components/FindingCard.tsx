@@ -128,12 +128,12 @@ export function FindingCard({ t, item, idPrefix, defaultOpen, rank, printHidden 
           )}
         </div>
         <p className="text-fg">{item.finding}</p>
-        <div className="print:hidden">
+        <div className={rank ? "" : "print:hidden"}>
           <p className="eyebrow mb-1.5 !text-[11px]">{t.report.whyLabel}</p>
           <p className="text-muted">{item.whyItMatters}</p>
         </div>
         {showFix && item.suggestion && (
-          <div className="print:hidden">
+          <div data-print-block="suggestion">
             <p className="eyebrow mb-1.5 !text-[11px]">{t.report.suggestionLabel}</p>
             <p className="text-fg">{item.suggestion}</p>
           </div>

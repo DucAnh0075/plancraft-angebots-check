@@ -1,6 +1,19 @@
 import { expect, expectNoHorizontalScroll, open, test } from "./helpers";
 
-test.describe("demo flow (no key, no network)", () => {
+test.describe("demo flow (no key, no API)", () => {
+  test("the stored result works offline (network cut after load)", async ({ page, allowConsole }) => {
+    // Only the PDF preview and lazy chunks need the server; the report itself is bundled.
+    allowConsole(/Failed to load resource.*ERR_INTERNET_DISCONNECTED/);
+    await open(page);
+    await page.context().setOffline(true);
+    await page.getByRole("button", { name: "Beispiel-Angebot ansehen" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Dein Angebots-Check" })).toBeVisible({
+      timeout: 20_000,
+    });
+    await expect(page.getByRole("img", { name: /Angebots-Score: 47 \/ 100/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Vorher / Nachher" })).toBeVisible();
+  });
+
   test("scan view -> report with score 47 -> back to landing", async ({ page }) => {
     await open(page);
     await page.getByRole("button", { name: "Beispiel-Angebot ansehen" }).click();

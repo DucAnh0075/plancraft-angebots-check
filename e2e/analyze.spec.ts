@@ -16,7 +16,10 @@ import {
   uploadDemoPdf,
 } from "./helpers";
 
-const FAILED_LOAD = /Failed to load resource/;
+/** Chromium logs every mocked non-2xx response / aborted request as a console error. */
+const FAILED_401 = /Failed to load resource.*\b401\b/;
+const FAILED_422 = /Failed to load resource.*\b422\b/;
+const FAILED_ABORT = /Failed to load resource.*net::ERR_FAILED/;
 
 /**
  * A native modal <dialog> makes the page inert. Tab may leave the document for
@@ -72,7 +75,7 @@ test.describe("key dialog", () => {
     page,
     allowConsole,
   }) => {
-    allowConsole(FAILED_LOAD);
+    allowConsole(FAILED_401);
     const api = await mockAnalyze(page, fulfillError(401, "INVALID_KEY"));
     await open(page);
     const dialog = await openKeyDialogViaUpload(page);
@@ -157,6 +160,14 @@ test.describe("analysis", () => {
 
   test("double click sends exactly one request", async ({ page }) => {
     await seedKey(page);
+    // Real race: analyze() awaits /api/config, so the second click lands while
+    // the first call is still pending (before any request or phase change).
+    await page.route("**/api/config", async (route) => {
+      await new Promise((r) => setTimeout(r, 2500));
+      await route.fulfill({
+        json: { serverProviders: [], models: { claude: MODEL_ID, gemini: "gemini-test" } },
+      });
+    });
     const api = await mockAnalyze(page, async (route) => {
       await new Promise((r) => setTimeout(r, 1200));
       await route.fulfill({ json: mockedReport() });
@@ -164,6 +175,9 @@ test.describe("analysis", () => {
     await open(page);
     await uploadDemoPdf(page);
     await analyzeButton(page).dblclick();
+    // Third attempt while /api/config is still pending
+    await page.waitForTimeout(500);
+    await analyzeButton(page).click({ force: true }).catch(() => {});
     await expect(page.getByText(`Analysiert mit ${MODEL_ID}`)).toBeVisible({ timeout: 20_000 });
     expect(api.requests()).toHaveLength(1);
   });
@@ -171,7 +185,7 @@ test.describe("analysis", () => {
 
 test.describe("errors", () => {
   test("422 NOT_A_QUOTE shows a focused alert with the detail", async ({ page, allowConsole }) => {
-    allowConsole(FAILED_LOAD);
+    allowConsole(FAILED_422);
     await seedKey(page);
     await mockAnalyze(page, fulfillError(422, "NOT_A_QUOTE", "Es ist eine Rechnung."));
     await open(page);
@@ -210,7 +224,7 @@ test.describe("errors", () => {
   });
 
   test("network failure shows the network message", async ({ page, allowConsole }) => {
-    allowConsole(FAILED_LOAD);
+    allowConsole(FAILED_ABORT);
     await seedKey(page);
     await mockAnalyze(page, (route) => route.abort("failed"));
     await open(page);

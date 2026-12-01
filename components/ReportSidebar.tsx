@@ -38,7 +38,7 @@ export function ReportSidebar({ t, report, name }: Props) {
         </p>
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-[16rem] flex-col items-center text-center sm:max-w-none lg:max-w-none print:mt-3 print:[zoom:0.6]">
+      <div className="mx-auto mt-8 flex max-w-[16rem] flex-col items-center text-center sm:max-w-none lg:max-w-none print:mt-3">
         <ScoreRing
           value={score.total}
           color={GRADE_COLOR[score.grade]}

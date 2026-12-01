@@ -3,6 +3,7 @@ import {
   expect,
   fulfillReport,
   KEY_STORAGE,
+  mockedReport,
   FAKE_KEY,
   mockAnalyze,
   open,
@@ -95,7 +96,7 @@ test.describe("check another quote", () => {
 });
 
 test.describe("print layout", () => {
-  test("light, single column, no overflow, top issues once, at most 4 A4 pages", async ({ page }) => {
+  test("light, single column, no overflow, top issues once, suggestions kept, at most 6 A4 pages", async ({ page }) => {
     await open(page);
     await page.getByRole("button", { name: "Beispiel-Angebot ansehen" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Dein Angebots-Check" })).toBeVisible({
@@ -128,6 +129,19 @@ test.describe("print layout", () => {
       await expect(page.locator(`#item-${id}`)).toBeHidden();
     }
 
+    // Every weak/missing item keeps its improvement suggestion on paper
+    const needFix = mockedReport().items.filter((i) => (i.status === "weak" || i.status === "missing") && i.suggestion);
+    expect(needFix.length).toBeGreaterThan(0);
+    const suggestions = page.locator('[data-print-block="suggestion"]:visible');
+    expect(await suggestions.count()).toBeGreaterThanOrEqual(needFix.length);
+    // Top issues also print evidence, finding, why it matters and the fix example
+    for (const id of topIds) {
+      const card = page.locator(`#top-${id}`);
+      await expect(card.getByText("Warum das zählt")).toBeVisible();
+      await expect(card.getByText("Im Angebot")).toBeVisible();
+      await expect(card.getByText("Formulierung zum Übernehmen")).toBeVisible();
+    }
+
     // ok items collapse to a single line (body hidden)
     const okBodies = page.locator("article:has(span:text-is('Passt')) .finding-body");
     const n = await okBodies.count();
@@ -139,6 +153,6 @@ test.describe("print layout", () => {
     const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length;
     console.log(`print pages (${page.viewportSize()!.width}px viewport): ${pages}`);
     expect(pages).toBeGreaterThan(0);
-    expect(pages).toBeLessThanOrEqual(4);
+    expect(pages).toBeLessThanOrEqual(6);
   });
 });

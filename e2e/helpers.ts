@@ -92,7 +92,10 @@ export async function seedKey(page: Page, key = FAKE_KEY) {
 
 /** Opens the app in a clean state (German, nothing stored). */
 export async function open(page: Page) {
+  // The config request is fired on mount, so it doubles as a hydration signal.
+  const hydrated = page.waitForRequest("**/api/config");
   await page.goto("/");
+  await hydrated;
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 }
 
