@@ -6,7 +6,7 @@ import { ApiClientError, analyzeQuote, fetchConfig, prepareFile } from "@/lib/cl
 import { DEMO_FILE_NAME, getDemoReport } from "@/lib/demo";
 import { getSampleReport } from "@/lib/fixtures/sample-report";
 import { getDictionary } from "@/lib/i18n";
-import type { ApiErrorCode, AppConfig, Locale, Market, ProviderId, QuoteReport } from "@/lib/types";
+import type { ApiErrorCode, AppConfig, Locale, ProviderId, QuoteReport } from "@/lib/types";
 import { CtaBand } from "./CtaBand";
 import type { ScanSource } from "./DocumentStage";
 import { Faq } from "./Faq";
@@ -17,7 +17,7 @@ import { KeyDialog } from "./KeyDialog";
 import { Navbar } from "./Navbar";
 import { Report } from "./Report";
 import { ScanView } from "./ScanView";
-import { readKey, removeKey, useLocale, useProvider } from "./store";
+import { readKey, removeKey, useLocale, useMarket, useProvider } from "./store";
 
 type Phase = "input" | "scan" | "report";
 
@@ -49,7 +49,7 @@ export default function QuoteCheckApp() {
   const [compressed, setCompressed] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [text, setText] = useState("");
-  const [marketChoice, setMarketChoice] = useState<Market | null>(null);
+  const [market, setMarket] = useMarket();
   const [error, setError] = useState<ErrorState | null>(null);
   const [keyOpen, setKeyOpen] = useState(false);
   const [scan, setScan] = useState<ScanState | null>(null);
@@ -73,7 +73,6 @@ export default function QuoteCheckApp() {
     busyRef.current = false;
     setSubmitting(false);
   };
-  const market: Market = marketChoice ?? (locale === "de" ? "DE" : "UK");
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -223,6 +222,14 @@ export default function QuoteCheckApp() {
     setPhase("input");
   };
 
+  /** Back from a report: a clean input (market, provider, language and key stay). */
+  const checkAnother = () => {
+    setFile(null);
+    setCompressed(false);
+    setText("");
+    startOver();
+  };
+
   const below = (
     <>
       <Faq t={t} />
@@ -251,7 +258,7 @@ export default function QuoteCheckApp() {
               text={text}
               onText={setText}
               market={market}
-              onMarket={setMarketChoice}
+              onMarket={setMarket}
               provider={provider}
               onProvider={setProvider}
               error={error}
@@ -288,7 +295,7 @@ export default function QuoteCheckApp() {
             report={report}
             name={reportName}
             onLocaleChange={changeLocale}
-            onStartOver={startOver}
+            onStartOver={checkAnother}
           />
           <div className="bg-bg">{below}</div>
         </>

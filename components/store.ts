@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { STORAGE_KEYS } from "@/lib/constants";
-import type { Locale, ProviderId } from "@/lib/types";
+import type { Locale, Market, ProviderId } from "@/lib/types";
 
 /**
  * Tiny external stores for the persisted UI choices. Storage access is always
@@ -75,6 +75,25 @@ const providerStore = createStore<ProviderId>(
   },
   (v) => safeSet("session", STORAGE_KEYS.provider, v),
 );
+
+const marketStore = createStore<Market>(
+  "DE",
+  () => {
+    const v = safeGet("session", STORAGE_KEYS.market);
+    return v === "DE" || v === "UK" ? v : null;
+  },
+  (v) => safeSet("session", STORAGE_KEYS.market, v),
+);
+
+/** Defaults to Germany whatever the UI language; an explicit choice lasts for the tab. */
+export function useMarket(): [Market, (m: Market) => void] {
+  const v = useSyncExternalStore(
+    marketStore.subscribe,
+    marketStore.getSnapshot,
+    marketStore.getServerSnapshot,
+  );
+  return [v, marketStore.set];
+}
 
 export function useLocale(): [Locale, (l: Locale) => void] {
   const v = useSyncExternalStore(

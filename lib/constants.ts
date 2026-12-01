@@ -47,6 +47,7 @@ export const STORAGE_KEYS = {
   apiKey: (provider: string) => `angebots-check:key:${provider}`,
   provider: "angebots-check:provider",
   locale: "angebots-check:locale",
+  market: "angebots-check:market",
 } as const;
 
 export const CATEGORY_ORDER: CategoryId[] = [

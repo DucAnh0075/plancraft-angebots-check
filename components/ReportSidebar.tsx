@@ -38,7 +38,7 @@ export function ReportSidebar({ t, report, name }: Props) {
         </p>
       </div>
 
-      <div className="mx-auto mt-8 flex max-w-[16rem] flex-col items-center text-center sm:max-w-none lg:max-w-none">
+      <div className="mx-auto mt-8 flex max-w-[16rem] flex-col items-center text-center sm:max-w-none lg:max-w-none print:mt-3 print:[zoom:0.6]">
         <ScoreRing
           value={score.total}
           color={GRADE_COLOR[score.grade]}
@@ -57,7 +57,7 @@ export function ReportSidebar({ t, report, name }: Props) {
         <p className="mt-1.5 max-w-[15rem] text-[13px] text-muted">{grade.text}</p>
       </div>
 
-      <ul className="mt-7 space-y-1 border-t border-border pt-5">
+      <ul className="mt-7 space-y-1 border-t border-border pt-5 print:hidden">
         {score.categories.map((c, i) => {
           const level = levelOf(c.percent);
           const cat = t.report.categories[c.id];
