@@ -97,9 +97,17 @@ describe("buildPrompts", () => {
     expect(systemPrompt).toMatch(/Never infer "private" from the job site alone/);
     expect(systemPrompt).toContain("Privathaushalt");
     expect(systemPrompt).toContain("GmbH");
-    expect(systemPrompt).toMatch(/VAT ID of the recipient/);
+    expect(systemPrompt).toMatch(/a recipient VAT ID/);
     expect(systemPrompt).toMatch(/reverse-charge note/);
-    expect(systemPrompt).toMatch(/Hausverwaltung, WEG or landlord/);
+    expect(systemPrompt).toMatch(/These are the only business signals/);
+    expect(systemPrompt).not.toMatch(/WEG or landlord as addressee\.?$/m);
+    expect(systemPrompt).toMatch(/Hausverwaltung without a legal form or a WEG as addressee is NOT a business signal/);
+    expect(systemPrompt).toMatch(/Precedence: a business signal outweighs a personal salutation/);
+    for (const w of ["Familie", "Eheleute", "Miss", "Dr", "Dear"]) {
+      expect(systemPrompt).toContain(w);
+    }
+    expect(systemPrompt).toContain("Gilt, falls dein Kunde privat ist");
+    expect(systemPrompt).not.toContain("daher nicht bewertet");
     expect(systemPrompt).toMatch(
       /customerType is "unknown", assess every item whose appliesTo is "private" as "na"/,
     );
