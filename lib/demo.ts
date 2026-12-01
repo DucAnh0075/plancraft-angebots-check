@@ -365,13 +365,13 @@ const ENTRIES: Record<string, Entry> = {
       finding:
         "\"Änderungen vorbehalten\" ist eine pauschale Klausel ohne Material, Auslöser und Berechnung.",
       suggestion:
-        "Setze eine kurze Bindefrist statt einer vagen Klausel oder nenne Material, Auslöser und Berechnung, in beide Richtungen.",
+        "Setze eine kurze Bindefrist statt einer vagen Klausel.",
     },
     en: {
       finding:
         "\"Subject to change\" is a blanket clause with no material, trigger or calculation.",
       suggestion:
-        "Use a short validity date instead of a vague clause, or name material, trigger and calculation, in both directions.",
+        "Use a short validity date instead of a vague clause.",
     },
   },
   withdrawal_info: {
