@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORY_ORDER } from "./constants";
-import { CHECKLIST, getChecklist, isNotApplicable } from "./checklist";
+import { CHECKLIST, canBeNa, getChecklist, isNotApplicable } from "./checklist";
 import type { Market } from "./types";
 
 describe("checklist integrity", () => {
@@ -59,6 +59,19 @@ describe("checklist integrity", () => {
   it("does not cite the repealed § 125a HGB or a percentage overrun", () => {
     const all = JSON.stringify(CHECKLIST);
     expect(all).not.toContain("125a");
+  });
+});
+
+describe("canBeNa", () => {
+  it("allows na only for items that define an na condition", () => {
+    const na = CHECKLIST.filter((i) => canBeNa(i)).map((i) => i.id);
+    expect(na).toEqual(
+      expect.arrayContaining(["gross_price_consumer_de", "withdrawal_info", "labour_split_35a"]),
+    );
+    expect(canBeNa(CHECKLIST.find((i) => i.id === "scope_description")!)).toBe(false);
+    for (const item of CHECKLIST.filter((i) => canBeNa(i))) {
+      expect(item.lookFor).toMatch(/\bna\b/);
+    }
   });
 });
 

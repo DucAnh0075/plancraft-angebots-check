@@ -93,6 +93,24 @@ describe("buildReport", () => {
     expect(full.score.total).toBe(100);
   });
 
+  it("treats an AI na on an always-applicable item as missing", () => {
+    const r = buildReport(
+      analysis(deIds.map((id) => item(id, "na", { suggestion: "x" }))),
+      opts,
+    );
+    const scope = r.items.find((i) => i.id === "scope_description")!;
+    expect(scope).toMatchObject({
+      status: "missing",
+      evidence: null,
+      suggestion: null,
+      finding: "Nicht im Angebot gefunden.",
+      max: 5,
+    });
+    // items that can be na keep the AI answer
+    expect(r.items.find((i) => i.id === "gross_price_consumer_de")?.status).toBe("na");
+    expect(r.score.total).toBeLessThan(10);
+  });
+
   it("does not force na for unknown customers", () => {
     const r = buildReport(analysis([], { customerType: "unknown" }), opts);
     expect(r.items.find((i) => i.id === "gross_price_consumer_de")?.status).toBe("missing");

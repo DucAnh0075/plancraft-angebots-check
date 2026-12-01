@@ -1,4 +1,4 @@
-import { getChecklist, isNotApplicable } from "./checklist";
+import { canBeNa, getChecklist, isNotApplicable } from "./checklist";
 import { computeScore, itemPoints } from "./score";
 import type {
   AiAnalysis,
@@ -59,6 +59,13 @@ export function buildReport(
     let finding = ai ? ai.finding : NOT_FOUND[locale];
     let suggestion = ai ? ai.suggestion : null;
 
+    if (status === "na" && !canBeNa(def)) {
+      // An item that always applies cannot be na: treat as not found.
+      status = "missing";
+      evidence = null;
+      finding = NOT_FOUND[locale];
+      suggestion = null;
+    }
     if (isNotApplicable(def, analysis.customerType)) {
       if (status !== "na") {
         finding = NOT_APPLICABLE[locale];

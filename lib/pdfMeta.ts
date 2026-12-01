@@ -21,7 +21,7 @@ const RULES: Rule[] = [
   },
   { tool: "scanner", pattern: /genius\s*scan/i, label: "Genius Scan" },
   { tool: "scanner", pattern: /scanbot/i, label: "Scanbot" },
-  { tool: "scanner", pattern: /\bnotes\b.*quartz|quartz.*\bnotes\b/i, label: "Notizen (iOS)" },
+  { tool: "scanner", pattern: /\bnotes\b.*quartz|quartz.*\bnotes\b/i, label: "Apple Notes" },
   { tool: "trade-software", pattern: /plancraft/i, label: "Plancraft" },
   { tool: "trade-software", pattern: /\bhero\b/i, label: "HERO" },
   { tool: "trade-software", pattern: /tooltime/i, label: "ToolTime" },

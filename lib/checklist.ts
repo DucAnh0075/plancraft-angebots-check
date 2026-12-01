@@ -158,7 +158,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "BEST-PRACTICE",
     title: { de: "Mengen und Einheiten angegeben", en: "Quantities and units shown" },
     lookFor:
-      "ok = every position has quantity, unit (m², lfm, Stk., Std., psch.) and a unit price, and the basis of measurement is plain. weak = units only on some positions, or 'psch.' for work that is clearly measurable. missing = no quantities.",
+      "ok = every position has quantity, unit (m², lfm, Stk., Std., psch.) and a unit price, (ideally with the basis of measurement). weak = units only on some positions, or 'psch.' for work that is clearly measurable. missing = no quantities.",
     whyItMatters: {
       de: "Ohne Mengen kann der Kunde Angebote nicht vergleichen und rechnet dich beim \"billigeren\" Mitbewerber heraus, und bei Mengenstreit nach der Arbeit fehlt dir die Grundlage.",
       en: "Without quantities the customer cannot compare quotes and picks the cheaper-looking competitor, and a quantity dispute after the job has no agreed basis.",
@@ -178,7 +178,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "BEST-PRACTICE",
     title: { de: "Ausschlüsse und Annahmen genannt", en: "Exclusions and assumptions stated" },
     lookFor:
-      "ok = an explicit list of what is NOT included (e.g. Möbel rücken, Tapeten entfernen, Gerüst, Entsorgung, Strom/Wasser vor Ort) AND the assumptions the price relies on (e.g. 'tragfähiger Untergrund, keine Schimmelschäden'). weak = a generic 'Änderungen vorbehalten' or only one of the two. missing = nothing.",
+      "ok = an explicit list of what is NOT included (e.g. Möbel rücken, Tapeten entfernen, Gerüst, Entsorgung, Strom/Wasser vor Ort) AND the assumptions the price relies on (e.g. 'tragfähiger Untergrund, keine Schimmelschäden'). weak = only exclusions or only assumptions, or a vague hint such as 'Abweichungen nach Aufwand'. missing = nothing concrete. A generic price reservation ('Änderungen vorbehalten', 'Circa-Preise') is not an exclusion list: it is judged under binding_status and price_escalation and does not lift this item above missing.",
     whyItMatters: {
       de: "Alles, was nicht ausgeschlossen ist, gilt für den Kunden als enthalten, und jede stillschweigende Annahme (z. B. \"Wände sind glatt\") kostet dich später unbezahlte Stunden.",
       en: "Whatever is not excluded is treated by the customer as included, and every unspoken assumption (e.g. \"walls are in good condition\") later costs you unpaid hours.",
@@ -266,7 +266,8 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-QUOTE",
     title: { de: "Bruttopreis für Privatkunden", en: "Gross price shown to consumers" },
     lookFor:
-      "ok = for a private customer the document shows a total price including VAT, clearly highlighted (the figure the customer actually pays). weak = gross total present but buried, or net total shown larger/first with gross elsewhere. missing = only net amounts (e.g. 'zzgl. MwSt.' with a net total) for a private customer. na if the customer is a business (net prices are normal in B2B). If the document does not say, treat a private household address and a private person's name as private. Do not claim certainty that the law applies to every individual quote.",
+      "ok = for a private customer the document shows a total price including VAT, clearly highlighted (the figure the customer actually pays). weak = gross total present but buried, or net total shown larger/first with gross elsewhere. missing = only net amounts (e.g. 'zzgl. MwSt.' with a net total) for a private customer. na if the customer is a business (net prices are normal in B2B). If the document does not say, treat a private household address and a private person's name as private. Do not claim certainty that the law applies to every individual quote." +
+      " Other signs of a private customer: a salutation to a person (Frau/Herr, Mr/Mrs/Ms), a flat or house as job site, 'Privathaushalt'. Signs of a business: a company name or legal form as recipient, a recipient VAT ID, a reverse-charge note. If there is no sign either way (e.g. customer data was removed), mark na and say in the finding that this item matters if the customer is a private person.",
     whyItMatters: {
       de: "Zeigst du Privatkunden nur Nettopreise, zahlt der Kunde am Ende 19 % mehr als der Preis, den er zuerst sieht, und du riskierst eine Abmahnung wegen der Preisangabenverordnung.",
       en: "If you show private customers only net prices, the final bill is 19 % higher than the price the customer first sees, and in Germany you risk a warning letter for breaching price-indication rules.",
@@ -311,7 +312,8 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-RELATED",
     title: { de: "Gesamtpreis inkl. USt (UK)", en: "Total price shown inc. VAT" },
     lookFor:
-      "ok = for a private customer a single total price including VAT is shown, any VAT-exclusive breakdown is secondary. weak = ex-VAT price shown first or only, with VAT mentioned at the bottom, or a breakdown without a total. missing = no total. na for VAT-registered business customers (ex-VAT prices are normal).",
+      "ok = for a private customer a single total price including VAT is shown, any VAT-exclusive breakdown is secondary. weak = ex-VAT price shown first or only, with VAT mentioned at the bottom, or a breakdown without a total. missing = no total. na for VAT-registered business customers (ex-VAT prices are normal)." +
+      " Other signs of a private customer: a salutation to a person (Frau/Herr, Mr/Mrs/Ms), a flat or house as job site, 'Privathaushalt'. Signs of a business: a company name or legal form as recipient, a recipient VAT ID, a reverse-charge note. If there is no sign either way (e.g. customer data was removed), mark na and say in the finding that this item matters if the customer is a private person.",
     whyItMatters: {
       de: "Ein Preis, der erst am Ende um 20 % USt steigt, kostet dich das Vertrauen des Kunden und kann nach dem neuen Verbraucherrecht als versteckter Preisbestandteil gelten.",
       en: "A price that jumps by 20 % VAT at the end loses you the customer's trust, and since April 2025 hiding mandatory charges until later can count as an unfair practice.",
@@ -401,7 +403,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-RELATED",
     title: { de: "Umsatzsteuer korrekt ausgewiesen", en: "VAT treatment stated correctly" },
     lookFor:
-      "ok = net, VAT rate, VAT amount and gross total are shown separately (for private customers the gross total highlighted), AND special cases are stated where applicable: for a Kleinunternehmer a note that no VAT is charged (§ 19 UStG); for a business customer that itself regularly provides Bauleistungen, the reverse-charge note (§ 13b UStG) if the work is a Bauleistung. weak = VAT rate named but no amount, or no gross total, or a net-only B2B quote without any VAT line, or 'inkl. MwSt.' without a figure. missing = no VAT statement. Reverse charge never applies to private customers: never expect that note there. Do not state whether painting is a Bauleistung.",
+      "ok = net, VAT rate and VAT amount are shown separately (the gross total is judged only under gross_price_consumer_de, not here), AND special cases are stated where applicable: for a Kleinunternehmer a note that no VAT is charged (§ 19 UStG); for a business customer that itself regularly provides Bauleistungen, the reverse-charge note (§ 13b UStG) if the work is a Bauleistung. weak = VAT rate named but no amount, or a net-only B2B quote without any VAT line, or 'inkl. MwSt.' without a figure. missing = no VAT statement. Reverse charge never applies to private customers: never expect that note there. Do not state whether painting is a Bauleistung.",
     whyItMatters: {
       de: "Eine falsche oder fehlende Steuerangabe kann dich die Umsatzsteuer aus eigener Tasche kosten, zum Beispiel wenn du Steuer ausweist, die du als Kleinunternehmer gar nicht berechnen darfst.",
       en: "A wrong or missing tax statement can make you pay the VAT out of your own pocket, for example if you show VAT you were not meant to charge.",
@@ -427,10 +429,11 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-RELATED",
     title: { de: "Lohnanteil separat ausgewiesen", en: "Labour share shown separately" },
     lookFor:
-      "ok = labour cost (Arbeits-/Lohnkosten incl. Anfahrt where applicable) is shown separately from materials, in euros and gross for private customers, as per-position split or summary line. weak = labour mentioned only as a percentage or hourly rate without a total. missing = only a single combined price. na for business customers. The tax credit is § 35a Abs. 3 EStG (20 % of labour, max. EUR 1,200 a year), claimed with the invoice and bank transfer.",
+      "ok = labour cost (Arbeits-/Lohnkosten incl. Anfahrt where applicable) is shown separately from materials, in euros and gross for private customers, as per-position split or summary line. weak = labour mentioned only as a percentage or hourly rate without a total. missing = only a single combined price. na for business customers. The tax credit is § 35a Abs. 3 EStG (20 % of labour, max. EUR 1,200 a year), claimed with the invoice and bank transfer." +
+      " Other signs of a private customer: a salutation to a person (Frau/Herr, Mr/Mrs/Ms), a flat or house as job site, 'Privathaushalt'. Signs of a business: a company name or legal form as recipient, a recipient VAT ID, a reverse-charge note. If there is no sign either way (e.g. customer data was removed), mark na and say in the finding that this item matters if the customer is a private person.",
     whyItMatters: {
       de: "Privatkunden können 20 % der Arbeitskosten von der Steuer abziehen (bis 1.200 EUR im Jahr), und ein Angebot, das den Lohnanteil schon ausweist, macht dir die Rechnung später leichter.",
-      en: "Private customers in Germany can deduct 20 % of labour costs from tax (up to EUR 1,200 a year), so a quote that already splits labour out prepares the invoice and is easier for them to accept.",
+      en: "Private customers in Germany can deduct 20 % of labour costs from tax (up to EUR 1,200 a year), so a quote that already splits labour out prepares the invoice they need for it.",
     },
     fixExample: {
       de: "Davon Lohnkosten (brutto): 1.980,00 EUR, Materialkosten (brutto): 1.717,93 EUR. Rechnung und Überweisung auf unser Konto ermöglichen Ihnen den Steuerbonus nach § 35a EStG.",
@@ -471,7 +474,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "BEST-PRACTICE",
     title: { de: "Preisanpassung bei Materialkosten", en: "Material price change clause" },
     lookFor:
-      "ok = either a short validity period backing the price (then ok without a clause; also ok for short jobs starting within about 4 months) OR a clause that names the material, the trigger and the calculation, and applies in both directions. weak = a generic 'Preisänderungen vorbehalten' or 'Preise freibleibend' in a quote that otherwise claims to be a fixed price. missing = neither a short validity nor a clause, in a job with long lead time (over four months) or volatile materials (roof timber, insulation, copper).",
+      "ok = either a short validity period backing the price (then ok without a clause; also ok for jobs starting within about 4 months if a validity date is given) OR a clause that names the material, the trigger and the calculation, and applies in both directions. weak = a generic reservation ('Preisänderungen vorbehalten', 'Änderungen vorbehalten', 'Preise freibleibend') that names no material, trigger or calculation. missing = neither a short validity nor a clause, in a job with long lead time (over four months) or volatile materials (roof timber, insulation, copper).",
     whyItMatters: {
       de: "Steigt ein Rohstoff zwischen Angebot und Auftrag, trägst du den Verlust, wenn dein Festpreis nichts anderes sagt, und eine vage Klausel hilft dir nicht, weil sie in Standardbedingungen gegenüber Privatkunden unwirksam sein kann.",
       en: "If material prices rise between quote and job, you carry the loss under a fixed price, and a vague clause will not rescue you (in the UK a trader cannot charge more merely because costs went up).",
@@ -493,7 +496,7 @@ export const CHECKLIST: ChecklistItem[] = [
     basis: "LAW-RELATED",
     title: { de: "Widerrufsbelehrung bei Vor-Ort-Vertrag", en: "Cancellation right information" },
     lookFor:
-      "Applies only when the customer is private AND the document indicates the offer is made or the order signed at the customer's home or elsewhere outside the business premises (e.g. 'Besichtigung vor Ort', 'Auftragserteilung durch Unterschrift vor Ort', 'bei Annahme vor Ort'). ok = the quote includes or clearly refers to a complete cancellation notice (DE: Widerrufsbelehrung with model withdrawal form; UK: 14-day cancellation notice and form) handed over before signing. weak = a one-line 'Widerruf nach Gesetz' or a reworded notice. missing = nothing, although the document shows on-site signing. na for business customers, when acceptance is only by email after a survey visit, or when the setting is unknown (then add a hint instead of marking missing). Do not assert a legal conclusion about survey visits.",
+      "Applies only when the customer is private AND the document shows that the order is signed or the binding offer is made at the customer's home or elsewhere outside the business premises (e.g. 'Auftrag heute vor Ort durch Unterschrift erteilen', an order form to be signed on the spot). A survey or site visit alone does not count: if the document only mentions a prior visit and acceptance is by email or unspecified, mark na and add the hint. ok = the quote includes or clearly refers to a complete cancellation notice (DE: Widerrufsbelehrung with model withdrawal form; UK: 14-day cancellation notice and form) handed over before signing. weak = a one-line 'Widerruf nach Gesetz' or a reworded notice. missing = nothing, although the document shows on-site signing. na for business customers, when acceptance is only by email after a survey visit, or when the setting is unknown (then add a hint instead of marking missing). Do not assert a legal conclusion about survey visits.",
     whyItMatters: {
       de: "Fehlt die Belehrung, kann der Kunde bis zu 12 Monate und 14 Tage widerrufen, und wenn du schon gearbeitet hast, bleibst du im schlimmsten Fall auf Lohn und Material sitzen.",
       en: "Without the notice the customer can cancel for up to a year and 14 days, and if you have already worked you may get no pay for the work.",
@@ -677,6 +680,15 @@ export const CHECKLIST: ChecklistItem[] = [
 /** Items that apply to a market, in checklist order. */
 export function getChecklist(market: Market): ChecklistItem[] {
   return CHECKLIST.filter((item) => item.markets.includes(market));
+}
+
+/**
+ * True when "na" is a legitimate answer for the item, i.e. its lookFor
+ * defines an na condition. Items for both customer types (always applicable)
+ * can never be na. Used by lib/report.ts to reject an AI "na" on them.
+ */
+export function canBeNa(item: ChecklistItem): boolean {
+  return item.appliesTo !== "both";
 }
 
 /**

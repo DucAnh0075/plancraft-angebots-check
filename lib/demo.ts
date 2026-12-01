@@ -331,17 +331,15 @@ const ENTRIES: Record<string, Entry> = {
     },
   },
   vat_treatment_de: {
-    status: "weak",
+    status: "ok",
     evidence: "zzgl. 19 % MwSt. 590,43 EUR",
     de: {
-      finding:
-        "Satz und Betrag der MwSt. stehen da, aber es gibt keine Bruttosumme.",
-      suggestion:
-        "Ergänze die Zeile \"brutto 3.697,93 EUR\" direkt unter der MwSt.",
+      finding: "Netto, Satz und Betrag der MwSt. stehen getrennt da.",
+      suggestion: null,
     },
     en: {
-      finding: "VAT rate and amount are shown, but there is no gross total.",
-      suggestion: "Add the line \"gross EUR 3,697.93\" directly below the VAT.",
+      finding: "Net, VAT rate and VAT amount are shown separately.",
+      suggestion: null,
     },
   },
   labour_split_35a: {
@@ -473,15 +471,15 @@ const ENTRIES: Record<string, Entry> = {
     evidence: null,
     de: {
       finding:
-        "Das Layout ist lesbar, aber die Summe ist nur netto hervorgehoben und es gibt keine Optionen.",
+        "Das Layout ist lesbar, aber es gibt keine als Option gekennzeichneten Zusatzleistungen.",
       suggestion:
-        "Hebe die Gesamtsumme brutto hervor und biete Zusatzleistungen wie \"Flur streichen\" als Option außerhalb der Summe an.",
+        "Biete Zusatzleistungen wie \"Flur streichen\" als Option außerhalb der Summe an.",
     },
     en: {
       finding:
-        "The layout is readable, but only the net sum stands out and there are no options.",
+        "The layout is readable, but there are no optional extras marked as options.",
       suggestion:
-        "Highlight the gross total and offer extras such as \"paint hallway\" as options outside the total.",
+        "Offer extras such as \"paint hallway\" as options outside the total.",
     },
   },
 };
