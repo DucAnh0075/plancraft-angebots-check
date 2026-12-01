@@ -2,7 +2,7 @@
 
 A tradesperson uploads a quote (PDF, photo) or pastes its text. An AI checks it against a fixed checklist in five categories and returns a 0-100 score, the costliest weaknesses, findings with quotes from the document and ready-to-paste improvements. The report ends with a link to try plancraft. The UI is available in German and English.
 
-Live demo: `<VERCEL_URL>`
+Live demo: https://plancraft-angebots-check.vercel.app
 
 Concept prototype. Not an official plancraft product.
 
