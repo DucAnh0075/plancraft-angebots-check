@@ -13,7 +13,6 @@ import type {
  * The key structure (the Dictionary type) is a contract: B1 renders these
  * keys. B4 may change values freely; adding or removing keys needs the
  * orchestrator. Placeholders use {name} and are filled with fmt().
- * Values below are orchestrator drafts for B4 to rewrite.
  */
 export interface Dictionary {
   meta: { title: string; description: string };
@@ -155,7 +154,7 @@ const de: Dictionary = {
     privacyDetails: [
       "Wir speichern deine Datei nicht und schreiben sie nicht in Logs.",
       "Das Angebot wird über die API an den gewählten KI-Anbieter gesendet. Es gelten dessen API-Bedingungen.",
-      "Persönliche Kundendaten ersetzt die Analyse im Report durch [Kunde].",
+      "Die KI ist angewiesen, persönliche Kundendaten im Report durch [Kunde] zu ersetzen. Garantiert ist das nicht: Schwärze sie im Zweifel vorher.",
       "Am privatesten: Text einfügen und den Kundennamen weglassen.",
     ],
     marketLabel: "Rechtsraum",
@@ -171,17 +170,17 @@ const de: Dictionary = {
     intro:
       "Dieser Prototyp läuft mit deinem eigenen KI-Zugang. Trage einen API-Key von Anthropic (Claude) oder Google (Gemini) ein.",
     keyLabel: "API-Key",
-    keyPlaceholder: { claude: "sk-ant-…", gemini: "AIza…" },
+    keyPlaceholder: { claude: "sk-ant-…", gemini: "Your Gemini API key" },
     getKeyLink: {
       claude: "Key bei Anthropic erstellen",
       gemini: "Key bei Google AI Studio erstellen",
     },
     getKeyUrl: {
-      claude: "https://console.anthropic.com/settings/keys",
+      claude: "https://platform.claude.com/settings/keys",
       gemini: "https://aistudio.google.com/apikey",
     },
     storageNote:
-      "Der Key bleibt nur in diesem Browser-Tab. Wir speichern ihn nicht und schreiben ihn nicht in Logs.",
+      "Der Key wird nur in diesem Browser-Tab gespeichert und bei jeder Prüfung über unseren Server an den KI-Anbieter weitergegeben. Wir speichern ihn nicht und schreiben ihn nicht in Logs.",
     costNote:
       "Die Kosten trägt dein KI-Konto. Eine Analyse kostet meist nur wenige Cent, je nach Anbieter und Modell.",
     save: "Speichern und prüfen",
@@ -226,7 +225,7 @@ const de: Dictionary = {
       business: "Geschäftskunde",
       unknown: "nicht erkennbar",
     },
-    topIssuesTitle: "Deine drei teuersten Schwächen",
+    topIssuesTitle: "Deine teuersten Schwächen",
     topIssuesIntro: "Hier verlierst du die meisten Punkte. Fang damit an.",
     categoriesTitle: "Alle Prüfpunkte",
     categories: {
@@ -253,7 +252,7 @@ const de: Dictionary = {
     },
     status: { ok: "Passt", weak: "Schwach", missing: "Fehlt", na: "Nicht relevant" },
     basis: {
-      "LAW-QUOTE": "Gesetzlich vorgegeben",
+      "LAW-QUOTE": "Gesetzlich geregelt",
       "LAW-RELATED": "Rechtlich relevant",
       "BEST-PRACTICE": "Bewährte Praxis",
     },
@@ -276,7 +275,7 @@ const de: Dictionary = {
       excel:
         "Dein Angebot kommt aus Excel. In plancraft stellst du Angebote per Drag-and-drop zusammen und kalkulierst mit der Tiefenkalkulation direkt im Angebot.",
       libreoffice:
-        "Dein Angebot kommt aus einem Textprogramm. In plancraft baust du Angebote mit eigenen Vorlagen und Nummernkreisen.",
+        "Dein Angebot kommt aus LibreOffice. In plancraft baust du Angebote mit eigenen Vorlagen und Nummernkreisen.",
       pages:
         "Dein Angebot kommt aus Pages. plancraft läuft auch auf deinem Mac und iOS-Gerät, mit eigenen Vorlagen für deine Angebote.",
       "google-docs":
@@ -330,15 +329,15 @@ const de: Dictionary = {
       },
       {
         q: "Wie entsteht der Score?",
-        a: "Jeder Prüfpunkt hat ein Gewicht, je nachdem, wie viel er dich im Ernstfall kosten kann. Erfüllt gibt die volle Punktzahl, schwach die halbe, fehlend null. Punkte, die für dein Angebot nicht passen, zählen nicht mit. Aus allen Punkten ergibt sich ein Wert von 0 bis 100.",
+        a: "Jeder Prüfpunkt hat ein Gewicht, je nachdem, wie viel er dich im Ernstfall kosten kann. „Passt“ gibt die volle Punktzahl, „Schwach“ die halbe, „Fehlt“ null. Prüfpunkte, die für dein Angebot nicht passen, zählen nicht mit. Aus allen Punkten ergibt sich ein Wert von 0 bis 100.",
       },
       {
         q: "Was passiert mit meinen Daten?",
-        a: "Wir speichern weder deine Datei noch deinen API-Key. Das Angebot wird über die API an den KI-Anbieter geschickt, den du gewählt hast. Dessen API-Bedingungen gelten, prüfe sie bitte. Bei manchen kostenlosen Kontingenten, etwa bei Gemini, dürfen Eingaben zur Verbesserung der Dienste genutzt werden. Persönliche Kundendaten ersetzt die Analyse im Report durch [Kunde]. Am privatesten ist es, den Text ohne Kundennamen einzufügen.",
+        a: "Wir speichern weder deine Datei noch deinen API-Key. Das Angebot wird über die API an den KI-Anbieter geschickt, den du gewählt hast. Dessen API-Bedingungen gelten, prüfe sie bitte. Bei manchen kostenlosen Kontingenten, etwa bei Gemini, dürfen Eingaben zur Verbesserung der Dienste genutzt werden. Die KI ist angewiesen, persönliche Kundendaten im Report durch [Kunde] zu ersetzen. Garantiert ist das nicht: Schwärze sie im Zweifel vorher. Am privatesten ist es, den Text ohne Kundennamen einzufügen.",
       },
       {
         q: "Warum brauche ich einen API-Key?",
-        a: "Das hier ist ein Konzept-Prototyp ohne eigenen KI-Zugang. Du nutzt deshalb deinen eigenen Key von Anthropic (Claude) oder Google (Gemini). Er bleibt nur in deinem Browser-Tab und wird bei jeder Prüfung mitgeschickt, aber nicht gespeichert. Eine fertige Version würde auf den Servern des Anbieters laufen, ohne dass du einen Key brauchst. Das Beispiel-Angebot geht auch ohne Key.",
+        a: "Das hier ist ein Konzept-Prototyp ohne eigenen KI-Zugang. Du nutzt deshalb deinen eigenen Key von Anthropic (Claude) oder Google (Gemini). Er wird nur in deinem Browser-Tab gespeichert und bei jeder Prüfung über unseren Server an den KI-Anbieter weitergegeben, wir speichern oder protokollieren ihn nicht. In einer fertigen Version stellt plancraft den KI-Zugang, du brauchst dann keinen eigenen Key. Das Beispiel-Angebot geht auch ohne Key.",
       },
       {
         q: "Ist das eine Rechtsberatung?",
@@ -375,7 +374,7 @@ const en: Dictionary = {
   },
   nav: {
     prototypeBadge: "Concept prototype",
-    cta: "Try plancraft for free",
+    cta: "Start free trial",
     switchLanguage: "Deutsch",
   },
   hero: {
@@ -407,10 +406,10 @@ const en: Dictionary = {
     privacyDetails: [
       "We do not store your file and do not write it to logs.",
       "The quote is sent to the AI provider you choose through its API. Its API terms apply.",
-      "The analysis replaces customer personal data in the report with [Customer].",
+      "The AI is instructed to replace customer personal data in the report with [Customer]. This is not guaranteed, so black it out first if in doubt.",
       "Most private: paste the text and leave out the customer's name.",
     ],
-    marketLabel: "Legal market",
+    marketLabel: "Country rules",
     markets: { DE: "Germany", UK: "United Kingdom" },
     providerLabel: "AI provider",
     providers: { claude: "Claude (Anthropic)", gemini: "Gemini (Google)" },
@@ -423,17 +422,17 @@ const en: Dictionary = {
     intro:
       "This prototype runs on your own AI access. Enter an API key from Anthropic (Claude) or Google (Gemini).",
     keyLabel: "API key",
-    keyPlaceholder: { claude: "sk-ant-…", gemini: "AIza…" },
+    keyPlaceholder: { claude: "sk-ant-…", gemini: "Your Gemini API key" },
     getKeyLink: {
       claude: "Create a key at Anthropic",
       gemini: "Create a key at Google AI Studio",
     },
     getKeyUrl: {
-      claude: "https://console.anthropic.com/settings/keys",
+      claude: "https://platform.claude.com/settings/keys",
       gemini: "https://aistudio.google.com/apikey",
     },
     storageNote:
-      "The key stays in this browser tab only. We do not store it and do not write it to logs.",
+      "The key is kept in this browser tab only and is passed through our server to the AI provider with each check. We do not store it or write it to logs.",
     costNote:
       "Your AI account pays for the usage. A check usually costs just a few pence, depending on provider and model.",
     save: "Save and check",
@@ -474,11 +473,11 @@ const en: Dictionary = {
     tradeLabel: "Trade",
     customerTypeLabel: "Customer",
     customerTypes: {
-      private: "Homeowner",
+      private: "Private customer",
       business: "Business customer",
       unknown: "not clear",
     },
-    topIssuesTitle: "Your three costliest weaknesses",
+    topIssuesTitle: "Your costliest weaknesses",
     topIssuesIntro: "These lose you the most points. Start here.",
     categoriesTitle: "All checks",
     categories: {
@@ -505,7 +504,7 @@ const en: Dictionary = {
     },
     status: { ok: "OK", weak: "Weak", missing: "Missing", na: "Not relevant" },
     basis: {
-      "LAW-QUOTE": "Required by law",
+      "LAW-QUOTE": "Covered by law",
       "LAW-RELATED": "Legally relevant",
       "BEST-PRACTICE": "Best practice",
     },
@@ -524,17 +523,17 @@ const en: Dictionary = {
     after: "After",
     producerLine: "Created with: {tool}",
     producerPitch: {
-      word: "Your quote comes from Word. In plancraft you build quotes with your own templates and number ranges, without reformatting every time.",
+      word: "Your quote comes from Word. In plancraft you build quotes with your own templates and quote numbering, without reformatting every time.",
       excel:
         "Your quote comes from Excel. In plancraft you put quotes together by drag and drop and calculate in detail right inside the quote.",
       libreoffice:
-        "Your quote comes from a word processor. In plancraft you build quotes with your own templates and number ranges.",
+        "Your quote comes from LibreOffice. In plancraft you build quotes with your own templates and quote numbering.",
       pages:
         "Your quote comes from Pages. plancraft also works on your Mac and iOS device, with your own templates for quotes.",
       "google-docs":
-        "Your quote comes from Google Docs. In plancraft you use your own templates and number ranges and build quotes by drag and drop.",
+        "Your quote comes from Google Docs. In plancraft you use your own templates and quote numbering and build quotes by drag and drop.",
       "trade-software":
-        "You already use trade software. Try plancraft for 7 days and see how fast your quote is done.",
+        "You already use trade software. Start a free trial and see how fast your quote is done in plancraft.",
       scanner:
         "Your quote is a scan or photo. In plancraft you create it digitally, with templates and your saved materials and services.",
       unknown:
@@ -547,8 +546,8 @@ const en: Dictionary = {
     ctaTitle: "Rebuild this quote in plancraft",
     ctaText:
       "Put the improvements into a clean quote. plancraft helps with templates, saved materials and services, and an AI draft.",
-    ctaButton: "Try free for 7 days",
-    ctaSubline: "No payment details. Cancel any time.",
+    ctaButton: "Start free trial",
+    ctaSubline: "Free, no-obligation trial.",
   },
   errors: {
     NO_FILE: "Choose a file or paste the text of your quote.",
@@ -586,11 +585,11 @@ const en: Dictionary = {
       },
       {
         q: "What happens to my data?",
-        a: "We do not store your file or your API key. The quote is sent through the API to the AI provider you chose, and its API terms apply, so please read them. With some free tiers, such as Gemini's, inputs may be used to improve the provider's services. The analysis replaces customer personal data in the report with [Customer]. The most private option is to paste the text without the customer's name.",
+        a: "We do not store your file or your API key. The quote is sent through the API to the AI provider you chose, and its API terms apply, so please read them. With some free tiers, such as Gemini's, inputs may be used to improve the provider's services. The AI is instructed to replace customer personal data in the report with [Customer]. This is not guaranteed, so black it out first if in doubt. The most private option is to paste the text without the customer's name.",
       },
       {
         q: "Why do I need an API key?",
-        a: "This is a concept prototype without its own AI access, so it runs on your own key from Anthropic (Claude) or Google (Gemini). The key stays in your browser tab and is sent with each check, but it is not stored. A finished version would run on the provider's own servers and would not need a key from you. The example quote works without a key.",
+        a: "This is a concept prototype without its own AI access, so it runs on your own key from Anthropic (Claude) or Google (Gemini). The key is kept in your browser tab only and is passed through our server to the AI provider with each check. We do not store or log it. In a finished version plancraft would provide the AI access, so you would not need a key. The example quote works without a key.",
       },
       {
         q: "Is this legal advice?",
@@ -608,8 +607,8 @@ const en: Dictionary = {
   },
   ctaBand: {
     title: "Better quotes. Written faster.",
-    text: "With plancraft you create quotes and invoices in one place. Try it free for 7 days.",
-    button: "Try plancraft for free",
+    text: "With plancraft you create quotes and invoices in one place. Start your free, no-obligation trial.",
+    button: "Start free trial",
   },
   footer: {
     disclaimer:

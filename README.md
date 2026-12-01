@@ -1,8 +1,8 @@
 # Angebots-Check / Quote Check
 
-A tradesperson uploads a quote (PDF, photo) or pastes its text. An AI checks it against a fixed checklist in five categories and returns a 0-100 score, the three costliest weaknesses, findings with quotes from the document and ready-to-paste improvements. The report ends with a link to try plancraft. The UI is available in German and English.
+A tradesperson uploads a quote (PDF, photo) or pastes its text. An AI checks it against a fixed checklist in five categories and returns a 0-100 score, the costliest weaknesses, findings with quotes from the document and ready-to-paste improvements. The report ends with a link to try plancraft. The UI is available in German and English.
 
-Live demo: <VERCEL_URL>
+Live demo: `<VERCEL_URL>`
 
 Concept prototype. Not an official plancraft product.
 
@@ -38,7 +38,7 @@ GEMINI_MODEL=<model id>
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build |
 | `npm test` | Unit tests (Vitest) |
-| `npm run typecheck` | `tsc --noEmit` |
+| `npm run typecheck` | `next typegen && tsc --noEmit` |
 | `npm run lint` | ESLint |
 
 ## Project structure
