@@ -38,8 +38,8 @@ const NOT_FOUND: Record<Locale, string> = {
   en: "Not found in the quote.",
 };
 const NOT_APPLICABLE_UNKNOWN: Record<Locale, string> = {
-  de: "Gilt nur, falls dein Kunde privat ist – aus dem Angebot nicht erkennbar.",
-  en: "Only applies if your customer is a private individual – not clear from the quote.",
+  de: "Gilt, falls dein Kunde privat ist: aus dem Angebot nicht erkennbar.",
+  en: "Applies if your customer is a private person: not clear from the quote.",
 };
 const NOT_APPLICABLE: Record<Locale, string> = {
   de: "Trifft auf dieses Angebot nicht zu.",

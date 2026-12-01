@@ -309,6 +309,15 @@ export default function QuoteCheckApp() {
           onClose={() => {
             setKeyOpen(false);
             setKeyNotice(null);
+            // The dialog was opened programmatically, so the browser has no
+            // sensible element to hand focus back to: use the error alert,
+            // or the analyse button.
+            window.setTimeout(() => {
+              const el =
+                document.getElementById("analysis-error") ??
+                document.getElementById("analyze-button");
+              el?.focus();
+            }, 0);
           }}
           onUseExample={startExample}
         />

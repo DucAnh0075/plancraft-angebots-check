@@ -60,7 +60,6 @@ export function KeyDialog({ t, notice, initialProvider, onSaved, onClose, onUseE
   };
 
   const save = () => {
-
     const trimmed = value.trim();
     if (!KEY_PATTERNS[provider].test(trimmed)) {
       setInvalid(true);
@@ -164,7 +163,7 @@ export function KeyDialog({ t, notice, initialProvider, onSaved, onClose, onUseE
             type="button"
             onClick={() => setShow((s) => !s)}
             aria-pressed={show}
-            aria-label={show ? t.scan.hideKey : t.scan.showKey}
+            aria-label={show ? t.keyDialog.hideKey : t.keyDialog.showKey}
             className="absolute right-1 top-1/2 grid size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-muted hover:text-fg"
           >
             {show ? <IconEyeOff /> : <IconEye />}

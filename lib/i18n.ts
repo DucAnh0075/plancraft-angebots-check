@@ -62,6 +62,8 @@ export interface Dictionary {
     remove: string;
     invalidFormat: string;
     useExampleInstead: string;
+    showKey: string;
+    hideKey: string;
   };
   analyzing: { title: string; steps: string[]; slowHint: string };
   scan: {
@@ -75,8 +77,6 @@ export interface Dictionary {
     pastedTextName: string;
     reportEyebrow: string;
     done: string;
-    showKey: string;
-    hideKey: string;
   };
   report: {
     title: string;
@@ -203,6 +203,8 @@ const de: Dictionary = {
     remove: "Key entfernen",
     invalidFormat: "Das sieht nicht wie ein gültiger Key für {provider} aus.",
     useExampleInstead: "Lieber erst das Beispiel ansehen",
+    showKey: "Key anzeigen",
+    hideKey: "Key verbergen",
   },
   analyzing: {
     title: "Dein Angebot wird geprüft",
@@ -225,8 +227,6 @@ const de: Dictionary = {
     pastedTextName: "Eingefügter Text",
     reportEyebrow: "Dein persönlicher Report",
     done: "Fertig",
-    showKey: "Key anzeigen",
-    hideKey: "Key verbergen",
   },
   report: {
     title: "Dein Angebots-Check",
@@ -470,6 +470,8 @@ const en: Dictionary = {
     remove: "Remove key",
     invalidFormat: "That does not look like a valid {provider} key.",
     useExampleInstead: "See the example first instead",
+    showKey: "Show key",
+    hideKey: "Hide key",
   },
   analyzing: {
     title: "Checking your quote",
@@ -492,8 +494,6 @@ const en: Dictionary = {
     pastedTextName: "Pasted text",
     reportEyebrow: "Your personal report",
     done: "Done",
-    showKey: "Show key",
-    hideKey: "Hide key",
   },
   report: {
     title: "Your Quote Check",
