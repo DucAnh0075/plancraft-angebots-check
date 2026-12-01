@@ -31,6 +31,15 @@ export const REDACTION_TOKEN: Record<"de" | "en", string> = {
 /** Request header that carries a user-supplied API key. Never log it. */
 export const API_KEY_HEADER = "x-provider-key";
 
+/**
+ * Cheap format check for user-supplied keys, shared by the browser (key
+ * dialog) and Provider.looksLikeKey. Not a validity check.
+ */
+export const KEY_PATTERNS: Record<"claude" | "gemini", RegExp> = {
+  claude: /^sk-ant-[A-Za-z0-9_-]{20,}$/,
+  gemini: /^AIza[A-Za-z0-9_-]{30,}$/,
+};
+
 /** sessionStorage keys used by the browser (per tab, cleared on close). */
 export const STORAGE_KEYS = {
   apiKey: (provider: string) => `angebots-check:key:${provider}`,
