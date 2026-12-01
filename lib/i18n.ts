@@ -64,10 +64,25 @@ export interface Dictionary {
     useExampleInstead: string;
   };
   analyzing: { title: string; steps: string[]; slowHint: string };
+  scan: {
+    sidebarLabel: string;
+    reading: string;
+    pageDetected: string;
+    pagesDetected: string;
+    charactersDetected: string;
+    analysingLabel: string;
+    cancel: string;
+    pastedTextName: string;
+    reportEyebrow: string;
+    done: string;
+    showKey: string;
+    hideKey: string;
+  };
   report: {
     title: string;
     scoreLabel: string;
     outOf: string;
+    levels: Record<"top" | "good" | "needsWork" | "critical", string>;
     grade: Record<Grade, { headline: string; text: string }>;
     summaryTitle: string;
     tradeLabel: string;
@@ -199,10 +214,25 @@ const de: Dictionary = {
     ],
     slowHint: "Längere Angebote brauchen etwas mehr Zeit.",
   },
+  scan: {
+    sidebarLabel: "Angebots-Check",
+    reading: "Angebot wird gelesen …",
+    pageDetected: "1 Seite erkannt",
+    pagesDetected: "{count} Seiten erkannt",
+    charactersDetected: "{count} Zeichen erkannt",
+    analysingLabel: "Analysiere …",
+    cancel: "Abbrechen",
+    pastedTextName: "Eingefügter Text",
+    reportEyebrow: "Dein persönlicher Report",
+    done: "Fertig",
+    showKey: "Key anzeigen",
+    hideKey: "Key verbergen",
+  },
   report: {
     title: "Dein Angebots-Check",
     scoreLabel: "Angebots-Score",
     outOf: "von 100",
+    levels: { top: "Top", good: "Gut", needsWork: "Ausbaufähig", critical: "Kritisch" },
     grade: {
       good: {
         headline: "Starkes Angebot",
@@ -451,10 +481,25 @@ const en: Dictionary = {
     ],
     slowHint: "Longer quotes take a little more time.",
   },
+  scan: {
+    sidebarLabel: "Quote Check",
+    reading: "Reading your quote …",
+    pageDetected: "1 page detected",
+    pagesDetected: "{count} pages detected",
+    charactersDetected: "{count} characters detected",
+    analysingLabel: "Analysing …",
+    cancel: "Cancel",
+    pastedTextName: "Pasted text",
+    reportEyebrow: "Your personal report",
+    done: "Done",
+    showKey: "Show key",
+    hideKey: "Hide key",
+  },
   report: {
     title: "Your Quote Check",
     scoreLabel: "Quote score",
     outOf: "out of 100",
+    levels: { top: "Excellent", good: "Good", needsWork: "Needs work", critical: "Critical" },
     grade: {
       good: {
         headline: "Strong quote",

@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg: #231f20;
+  --color-surface: #302c2d;
+  --color-surface-deep: #1a1718;
+  --color-stage: #0c0a0b;
+  --color-fg: #ffffff;
+  --color-muted: rgb(255 255 255 / 0.72);
+  --color-subtle: rgb(255 255 255 / 0.12);
+  --color-border: rgb(255 255 255 / 0.12);
+  --color-field-border: #9c9a9b;
+  --color-brand: #29ffbf;
+  --color-brand-hover: #28e0a9;
+  --color-brand-ink: #231f20;
+  --color-warning: #fbbf24;
+  --color-error: #fda29b;
+  --color-info: #5cc8ff;
+  --color-violet: #b39dff;
+
+  --font-heading: var(--font-kanit), "Barlow", system-ui, sans-serif;
+  --font-body: var(--font-roboto), system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
+
+  --radius-control: 0.75rem;
+  --radius-card: 1.5rem;
+  --radius-section: 2rem;
+  --radius-pill: 999px;
+
+  --container-large: 80rem;
+  --container-small: 52.875rem;
+
+  --text-eyebrow: 0.8125rem;
+  --ease-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pc-gutter: clamp(1.25rem, 4vw, 2rem);
+  --pc-h1: clamp(2rem, calc(1.327rem + 2.87vw), 3.625rem);
+  --pc-h2: clamp(1.75rem, calc(1.232rem + 2.21vw), 3rem);
+  --pc-gradient: linear-gradient(100deg, #29ffbf 0%, #5cc8ff 48%, #b39dff 100%);
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: rgb(41 255 191 / 0.35);
+}
+
+.grad-text {
+  background: var(--pc-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.container-large {
+  width: 100%;
+  max-width: var(--container-large);
+  margin-inline: auto;
+  padding-inline: var(--pc-gutter);
+}
+
+.eyebrow {
+  font-size: var(--text-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+dialog::backdrop {
+  background: rgb(10 8 9 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Score ring and indeterminate spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin 1.4s linear infinite;
+}
+.ring-arc {
+  transition: stroke-dashoffset 0.8s var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scan view */
+@keyframes scan-sweep {
+  from {
+    top: 0%;
+  }
+  to {
+    top: calc(100% - 2px);
+  }
+}
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--color-brand);
+  box-shadow: 0 0 14px 3px rgb(41 255 191 / 0.5);
+  animation: scan-sweep 2.4s var(--ease-standard) infinite alternate;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    display: none;
+  }
+}
+
+/* Print: white paper, black ink, everything expanded */
+@media print {
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-deep: #ffffff;
+    --color-fg: #000000;
+    --color-muted: #333333;
+    --color-subtle: #e5e5e5;
+    --color-border: #cccccc;
+    --color-brand: #007a5a;
+    --color-warning: #8a5a00;
+    --color-error: #b43218;
+    --color-info: #0b6aa0;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .grad-text {
+    background: none;
+    -webkit-text-fill-color: #000;
+    color: #000;
+  }
+  .finding-body[hidden] {
+    display: block !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-static {
+    position: static !important;
+  }
+  .ring-arc {
+    transition: none;
+  }
 }
