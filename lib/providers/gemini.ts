@@ -9,8 +9,9 @@ import type { AnalyzeInput, Provider } from "./types";
 export const GEMINI_FALLBACK_MODEL = "gemini-4-hydrogen";
 
 /** Includes thinking tokens; too small yields truncated or empty output. */
-const MAX_OUTPUT_TOKENS = 12_000;
-const TIMEOUT_MS = 90_000;
+const MAX_OUTPUT_TOKENS = 16_000;
+/** Per attempt; the route deadline (270 s) bounds the total. */
+const TIMEOUT_MS = 240_000;
 
 function buildFilePart(file: AnalyzeInput["file"]) {
   if (file.mimeType === "text/plain") {
@@ -43,10 +44,10 @@ async function analyze(input: AnalyzeInput): Promise<unknown> {
       responseMimeType: "application/json",
       responseJsonSchema: input.jsonSchema,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
-      // No temperature / top_p / top_k on Gemini 3.x+/4. thinkingLevel LOW is
+      // No temperature / top_p / top_k on Gemini 3.x+/4. thinkingLevel MEDIUM is
       // valid for the Gemini 4 and 3.x ids; UNVERIFIED for 2.5 models (they
       // use thinkingBudget), so a GEMINI_MODEL override must be a 3.x/4 id.
-      thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+      thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
       abortSignal: input.signal,
     },
   });

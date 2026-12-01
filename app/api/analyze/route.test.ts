@@ -190,8 +190,9 @@ describe("POST /api/analyze", () => {
   });
 
   describe("rate limit", () => {
-    it("returns 429 with Retry-After after 10 requests", async () => {
-      const headers = { ...withKey(), "x-forwarded-for": "203.0.113.7, 10.0.0.1" };
+    it("with the server key: 429 with Retry-After after 10 requests", async () => {
+      process.env.ANTHROPIC_API_KEY = "sk-ant-serverkeyserverkeyserver";
+      const headers = { "x-forwarded-for": "203.0.113.7, 10.0.0.1" };
       for (let i = 0; i < 10; i++) {
         expect((await POST(makeRequest({ text: LONG_TEXT }, headers))).status).toBe(200);
       }
@@ -201,9 +202,16 @@ describe("POST /api/analyze", () => {
       expect(Number(res.headers.get("retry-after"))).toBeGreaterThan(0);
       // another IP is unaffected
       const other = await POST(
-        makeRequest({ text: LONG_TEXT }, { ...withKey(), "x-forwarded-for": "198.51.100.1" }),
+        makeRequest({ text: LONG_TEXT }, { "x-forwarded-for": "198.51.100.1" }),
       );
       expect(other.status).toBe(200);
+    });
+
+    it("with a user-supplied key: never rate limited (shared office IP)", async () => {
+      const headers = { ...withKey(), "x-forwarded-for": "203.0.113.7" };
+      for (let i = 0; i < 25; i++) {
+        expect((await POST(makeRequest({ text: LONG_TEXT }, headers))).status).toBe(200);
+      }
     });
   });
 

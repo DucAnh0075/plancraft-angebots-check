@@ -8,9 +8,17 @@ import type { AnalyzeInput, Provider } from "./types";
 
 export const CLAUDE_FALLBACK_MODEL = "claude-sonnet-5-5";
 
-/** Output is ~2.5k tokens of JSON for ~24 items; the rest is headroom for thinking. */
-const MAX_TOKENS = 12_000;
-const TIMEOUT_MS = 90_000;
+/**
+ * ~24 items with German evidence, finding and suggestion are about 5-7k
+ * output tokens plus summary and rewrite; adaptive thinking at medium effort
+ * counts against max_tokens too. 16k leaves headroom (model max is 128k).
+ */
+const MAX_TOKENS = 16_000;
+/**
+ * Per attempt. The route deadline (270 s) bounds the total, so the single
+ * retry only helps fast failures (429/5xx), which is intended.
+ */
+const TIMEOUT_MS = 240_000;
 
 function buildFileBlock(file: AnalyzeInput["file"]): Anthropic.ContentBlockParam {
   if (file.mimeType === "application/pdf") {
@@ -53,8 +61,9 @@ async function analyze(input: AnalyzeInput): Promise<unknown> {
       // outputs via output_config.format instead.
       system: input.systemPrompt,
       output_config: {
-        // Adaptive thinking stays on; effort "low" keeps latency down.
-        effort: "low",
+        // Adaptive thinking stays on; "medium" for judgement quality across
+        // ~24 items (low was unverified for this).
+        effort: "medium",
         format: { type: "json_schema", schema: input.jsonSchema },
       },
       messages: [

@@ -23,10 +23,11 @@ import type {
   SupportedMimeType,
 } from "@/lib/types";
 
-export const maxDuration = 120;
+// 300 s is the Hobby maximum with fluid compute (research/ai-integration.md §7).
+export const maxDuration = 300;
 
 /** Our own deadline, shorter than maxDuration so we answer with TIMEOUT. */
-const DEADLINE_MS = 100_000;
+const DEADLINE_MS = 270_000;
 /** Multipart framing overhead allowed on top of the file size. */
 const BODY_OVERHEAD_BYTES = 512 * 1024;
 
@@ -34,7 +35,11 @@ const BODY_OVERHEAD_BYTES = 512 * 1024;
  * Logs only a stable code, the provider and the HTTP status. Never the
  * error object, message, headers, key, file or text.
  */
-function logFailure(code: ApiErrorCode, provider: ProviderId, error: unknown) {
+function logFailure(
+  code: ApiErrorCode,
+  provider: ProviderId | null,
+  error: unknown,
+) {
   const raw = (error as { status?: unknown } | null)?.status;
   const status = typeof raw === "number" ? raw : undefined;
   console.error("analyze failed", { code, provider, status });
@@ -114,12 +119,16 @@ export async function POST(request: Request): Promise<Response> {
       apiKey = serverKey;
     }
 
-    // 3. Rate limit (best effort, per instance)
-    const limit = checkRateLimit(clientIp(request.headers));
-    if (!limit.allowed) {
-      return errorResponse("TOO_MANY_REQUESTS", {
-        headers: { "Retry-After": String(limit.retryAfterSeconds) },
-      });
+    // 3. Rate limit (best effort, per instance). Only for the SERVER's own
+    // key: with a user-supplied key the user pays, and several reviewers may
+    // share one office IP.
+    if (!headerKey) {
+      const limit = checkRateLimit(clientIp(request.headers));
+      if (!limit.allowed) {
+        return errorResponse("TOO_MANY_REQUESTS", {
+          headers: { "Retry-After": String(limit.retryAfterSeconds) },
+        });
+      }
     }
 
     // 4. Prompts, AI call and PDF metadata in parallel
@@ -189,7 +198,7 @@ export async function POST(request: Request): Promise<Response> {
     });
     return Response.json(report, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    logFailure("UNKNOWN", provider ?? "claude", error);
+    logFailure("UNKNOWN", provider ?? null, error);
     return errorResponse("UNKNOWN");
   }
 }

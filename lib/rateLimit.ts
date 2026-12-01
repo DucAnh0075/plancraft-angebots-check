@@ -6,8 +6,9 @@
  * destroyed on demand and lose this state on cold start, so the real limit
  * across a deployment is higher than configured. It only stops a single
  * client hammering one warm instance. For real protection use a platform
- * rate limit (Vercel WAF rule) or a shared store. With "bring your own key"
- * the caller pays for their own provider usage anyway.
+ * rate limit (Vercel WAF rule) or a shared store. The route applies it
+ * only when the server's own key is used: with "bring your own key" the
+ * caller pays for their own provider usage (and reviewers share office IPs).
  */
 
 export const RATE_LIMIT_MAX_REQUESTS = 10;

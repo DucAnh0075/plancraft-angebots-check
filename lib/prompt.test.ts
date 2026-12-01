@@ -83,6 +83,16 @@ describe("buildPrompts", () => {
     expect(systemPrompt).toMatch(/single weakest/i);
   });
 
+  it("splits form of address: du to the tradesperson, Sie in text for the quote", () => {
+    expect(systemPrompt).toContain("TALKING TO THE TRADESPERSON");
+    expect(systemPrompt).toContain("TEXT FOR THE QUOTE ITSELF");
+    expect(systemPrompt).toMatch(/suggestion and rewrite\.improved/);
+    expect(systemPrompt).toMatch(/German quotes use "Sie" \(never "du"\)/);
+    expect(systemPrompt).toContain("Du nennst keine Gültigkeitsdauer");
+    expect(userPrompt).toMatch(/suggestion and rewrite\.improved in the language and form of address of the quote/);
+    expect(systemPrompt).toContain("appliesTo: both");
+  });
+
   it("differs by input kind", () => {
     const text = buildPrompts({
       market: "DE",

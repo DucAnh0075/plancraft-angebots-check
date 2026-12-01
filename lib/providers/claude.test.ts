@@ -55,7 +55,8 @@ describe("claude.analyze", () => {
       type: "json_schema",
       schema: { type: "object" },
     });
-    expect(params.output_config.effort).toBe("low");
+    expect(params.output_config.effort).toBe("medium");
+    expect(params.max_tokens).toBeGreaterThanOrEqual(16_000);
     expect(params).not.toHaveProperty("temperature");
     expect(params).not.toHaveProperty("top_p");
     expect(params).not.toHaveProperty("tool_choice");
@@ -64,7 +65,7 @@ describe("claude.analyze", () => {
     expect(fileBlock.source.media_type).toBe("application/pdf");
     expect(fileBlock.source.data).toBe(Buffer.from([0x25, 0x50, 0x44, 0x46]).toString("base64"));
     expect(textBlock).toEqual({ type: "text", text: "user" });
-    expect(ctorArgs.mock.calls[0][0]).toMatchObject({ timeout: 90_000, maxRetries: 1 });
+    expect(ctorArgs.mock.calls[0][0]).toMatchObject({ timeout: 240_000, maxRetries: 1 });
   });
 
   it("sends images as image blocks and text as a delimited text block", async () => {

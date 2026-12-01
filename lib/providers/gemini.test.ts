@@ -56,8 +56,10 @@ describe("gemini.analyze", () => {
     expect(params.config.responseMimeType).toBe("application/json");
     expect(params.config.responseJsonSchema).toEqual({ type: "object" });
     expect(params.config).not.toHaveProperty("temperature");
+    expect(params.config.thinkingConfig.thinkingLevel).toBe("MEDIUM");
+    expect(params.config.maxOutputTokens).toBeGreaterThanOrEqual(16_000);
     expect(ctorArgs.mock.calls[0][0].httpOptions).toMatchObject({
-      timeout: 90_000,
+      timeout: 240_000,
       retryOptions: { attempts: 2 },
     });
   });
