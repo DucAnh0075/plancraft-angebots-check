@@ -93,6 +93,23 @@ describe("buildPrompts", () => {
     expect(systemPrompt).toContain("appliesTo: both");
   });
 
+  it("states explicit customerType detection rules", () => {
+    expect(systemPrompt).toMatch(/Never infer "private" from the job site alone/);
+    expect(systemPrompt).toContain("Privathaushalt");
+    expect(systemPrompt).toContain("GmbH");
+    expect(systemPrompt).toMatch(/VAT ID of the recipient/);
+    expect(systemPrompt).toMatch(/reverse-charge note/);
+    expect(systemPrompt).toMatch(/Hausverwaltung, WEG or landlord/);
+    expect(systemPrompt).toMatch(
+      /customerType is "unknown", assess every item whose appliesTo is "private" as "na"/,
+    );
+  });
+
+  it("uses a calendar date in the validity example", () => {
+    expect(systemPrompt).toContain("gültig bis 31.01.2027");
+    expect(systemPrompt).not.toContain("30 Tage ab Angebotsdatum");
+  });
+
   it("differs by input kind", () => {
     const text = buildPrompts({
       market: "DE",
