@@ -17,7 +17,15 @@ export type ProviderId = "claude" | "gemini";
 /** Where a report came from. `demo` = stored result, no AI call. */
 export type ReportSource = ProviderId | "demo";
 
-export type SupportedMimeType = "application/pdf" | "image/jpeg" | "image/png";
+/**
+ * text/plain = quote text pasted by the user (the low-friction, privacy-
+ * friendly alternative to uploading a document with customer data).
+ */
+export type SupportedMimeType =
+  | "application/pdf"
+  | "image/jpeg"
+  | "image/png"
+  | "text/plain";
 
 /** The five report categories, in display order (see CATEGORY_ORDER). */
 export type CategoryId =
@@ -198,8 +206,10 @@ export interface QuoteReport {
 
 /**
  * POST /api/analyze
- *   Body: multipart/form-data
+ *   Body: multipart/form-data, exactly one of:
  *     file      File (PDF/JPEG/PNG, max MAX_UPLOAD_BYTES)
+ *     text      string (pasted quote text, MIN_TEXT_CHARS..MAX_TEXT_CHARS)
+ *   and:
  *     locale    Locale
  *     market    Market
  *     provider  ProviderId
@@ -213,6 +223,8 @@ export interface QuoteReport {
 export type ApiErrorCode =
   // request problems
   | "NO_FILE"
+  | "TEXT_TOO_SHORT"
+  | "TEXT_TOO_LONG"
   | "UNSUPPORTED_TYPE"
   | "FILE_TOO_LARGE"
   | "BAD_REQUEST"

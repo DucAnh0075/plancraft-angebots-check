@@ -7,11 +7,26 @@ import type { CategoryId, ItemStatus, Locale, SupportedMimeType } from "./types"
  */
 export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
+/** File uploads only. Pasted text is sent as the form field `text`. */
 export const SUPPORTED_MIME_TYPES: SupportedMimeType[] = [
   "application/pdf",
   "image/jpeg",
   "image/png",
 ];
+
+/** Limits for pasted quote text (form field `text`). */
+export const MIN_TEXT_CHARS = 80;
+export const MAX_TEXT_CHARS = 20_000;
+
+/**
+ * Placeholder the AI must use instead of customer personal data (name,
+ * street address, phone, email) in evidence quotes and the rewrite.
+ * The tradesperson's own business details may be quoted.
+ */
+export const REDACTION_TOKEN: Record<"de" | "en", string> = {
+  de: "[Kunde]",
+  en: "[Customer]",
+};
 
 /** Request header that carries a user-supplied API key. Never log it. */
 export const API_KEY_HEADER = "x-provider-key";

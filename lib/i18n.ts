@@ -25,13 +25,22 @@ export interface Dictionary {
     trustLine: string;
   };
   upload: {
+    tabFile: string;
+    tabText: string;
     dropTitle: string;
     dropHint: string;
     chooseFile: string;
+    pasteLabel: string;
+    pastePlaceholder: string;
+    pasteHint: string;
+    pasteCounter: string;
     or: string;
     tryExample: string;
     tryExampleHint: string;
     privacyNote: string;
+    redactionHint: string;
+    privacyDetailsLink: string;
+    privacyDetails: string[];
     marketLabel: string;
     markets: Record<"DE" | "UK", string>;
     providerLabel: string;
@@ -125,14 +134,29 @@ const de: Dictionary = {
     trustLine: "60 Sekunden. Kostenlos. Keine Anmeldung.",
   },
   upload: {
+    tabFile: "Datei hochladen",
+    tabText: "Text einfügen",
     dropTitle: "Angebot hierher ziehen",
     dropHint: "PDF, JPG oder PNG, max. 4 MB",
     chooseFile: "Datei auswählen",
+    pasteLabel: "Angebotstext",
+    pastePlaceholder:
+      "Kopiere den Text deines Angebots hierher – Positionen, Preise, Zahlungsbedingungen …",
+    pasteHint: "Tipp: Lass Kundenname und Adresse einfach weg.",
+    pasteCounter: "{count} / {max} Zeichen",
     or: "oder",
     tryExample: "Beispiel-Angebot testen",
     tryExampleHint: "Ohne Upload, ohne API-Key",
     privacyNote:
-      "Deine Datei wird nur für die Analyse an die KI gesendet und nicht gespeichert.",
+      "Wir speichern weder deine Datei noch deinen API-Key. Für die Analyse wird das Angebot an den gewählten KI-Anbieter gesendet.",
+    redactionHint:
+      "Tipp: Schwärze Name und Adresse deines Kunden vor dem Upload – für die Prüfung brauchen wir sie nicht.",
+    privacyDetailsLink: "Was passiert mit meinen Daten?",
+    privacyDetails: [
+      "Die Datei wird nur im Arbeitsspeicher verarbeitet und nach der Antwort verworfen.",
+      "Der KI-Anbieter erhält das Dokument über seine API. Es gelten dessen API-Bedingungen.",
+      "Personenbezogene Kundendaten werden im Report durch [Kunde] ersetzt.",
+    ],
     marketLabel: "Rechtsraum",
     markets: { DE: "Deutschland", UK: "Vereinigtes Königreich" },
     providerLabel: "KI-Anbieter",
@@ -273,7 +297,9 @@ const de: Dictionary = {
     ctaSubline: "Ohne Zahlungsinfo. Jederzeit kündbar.",
   },
   errors: {
-    NO_FILE: "Bitte wähle eine Datei aus.",
+    NO_FILE: "Bitte wähle eine Datei aus oder füge den Angebotstext ein.",
+    TEXT_TOO_SHORT: "Der Text ist zu kurz für eine Prüfung. Füge das ganze Angebot ein.",
+    TEXT_TOO_LONG: "Der Text ist zu lang. Maximal 20.000 Zeichen.",
     UNSUPPORTED_TYPE: "Bitte lade eine PDF-, JPG- oder PNG-Datei hoch.",
     FILE_TOO_LARGE: "Die Datei ist zu groß. Maximal 4 MB.",
     BAD_REQUEST: "Die Anfrage war unvollständig. Bitte versuche es erneut.",
