@@ -73,6 +73,17 @@ describe("canBeNa", () => {
       expect(item.lookFor).toMatch(/\bna\b/);
     }
   });
+
+  it("is true for every item whose lookFor mentions na, false for 'both' items", () => {
+    for (const item of CHECKLIST) {
+      const mentionsNa = /\bna\b/i.test(item.lookFor);
+      if (mentionsNa) expect(canBeNa(item), item.id).toBe(true);
+      if (item.appliesTo === "both") {
+        expect(mentionsNa, item.id).toBe(false);
+        expect(canBeNa(item), item.id).toBe(false);
+      }
+    }
+  });
 });
 
 describe("isNotApplicable", () => {
